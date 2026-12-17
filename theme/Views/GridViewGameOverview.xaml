@@ -1,0 +1,351 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite">
+
+    <Style TargetType="{x:Type GridViewGameOverview}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type GridViewGameOverview}">
+                    <Border Background="{DynamicResource TidePaper}" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1,0" Padding="17,12,10,0">
+                        <DockPanel>
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,4,13">
+                                <Button DockPanel.Dock="Right" FontFamily="Marlett" FontSize="13" Padding="8" Content="r" Width="33" Height="33" Command="{MainViewModel CloseGameSideBarCommand}" ToolTip="{DynamicResource LOCCloseLabel}" Cursor="Hand" />
+                                <Path HorizontalAlignment="Left" Fill="{DynamicResource TideMint}" Width="22" Height="22" Stretch="Uniform" Data="{DynamicResource TideMoon}" />
+                            </DockPanel>
+                            <TextBlock Name="Empty" Visibility="Collapsed" Text="{DynamicResource LOCErrorNoGameSelected}" Style="{DynamicResource BaseTextBlockStyle}" TextWrapping="Wrap" DockPanel.Dock="Top" />
+                            <DockPanel Name="Drawer">
+                                <StackPanel DockPanel.Dock="Top" Margin="0,0,6,0">
+                                    <DockPanel>
+                                        <Image Name="PART_ImageIcon" MaxHeight="33" MaxWidth="33" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="Fant" />
+                                        <TextBlock Name="PART_TextDisplayName" TextWrapping="Wrap" MaxHeight="126" TextTrimming="CharacterEllipsis" ToolTip="{Binding Game.DisplayName}"  FontSize="23" FontWeight="SemiBold"
+                                                   FontFamily="{DynamicResource TideFace}" Foreground="#FFFDF9" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                    <Grid Margin="0,14,0,6" Height="45" MaxWidth="352" HorizontalAlignment="Left" Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=StackPanel}}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1.25*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="55" />
+                                        </Grid.ColumnDefinitions>
+                                        <Button Name="PART_ButtonPlayAction" Style="{DynamicResource PlayButton}" />
+                                        <Button Name="PART_ButtonContextAction" FontSize="15" Cursor="Hand" />
+                                        <Button Name="PART_ButtonMoreActions" Content="{DynamicResource LOCMoreAction}" Grid.Column="1" Margin="10,0,0,0" FontSize="15" Cursor="Hand" />
+                                        <Button Name="PART_ButtonEditGame" Grid.Column="2" Margin="10,0,0,0" FontSize="16" Cursor="Hand" Content="&#xeded;" FontFamily="{DynamicResource FontIcoFont}" ToolTip="{DynamicResource LOCEditGame}" />
+                                    </Grid>
+                                    <Border Name="Switcher" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="0,0,0,1" Visibility="{Binding ElementName=NexusTab, Path=Visibility}">
+                                        <DockPanel LastChildFill="True">
+                                            <WrapPanel Name="DisplayTools" DockPanel.Dock="Right" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,9,0,8"
+                                                       DataContext="{Binding ElementName=TsukishioCast_Shelf, Path=Content}" Visibility="{Binding ShowPeople, FallbackValue=Collapsed}">
+                                                <CheckBox Name="ShowStage" Visibility="Collapsed" Command="{Binding ToTop}" CommandParameter="{Binding ElementName=PART_ScrollViewHost}" IsChecked="{Binding Options.Stage, Mode=TwoWay}" VerticalAlignment="Center" Cursor="Hand" Content="角色立绘" Margin="0,0,22,0" />
+                                                <ComboBox Name="Names" ItemsSource="{Binding Options.Labels}" SelectedIndex="{Binding Options.NameMode, Mode=TwoWay}" Width="130" MinHeight="32" FontSize="14"
+                                                          ToolTip="角色与声优共用。日文优先取作品原文，罗马音使用 VNDB 常用名。没有所选译名时显示原文或 VNDB 常用名；可在角色图鉴补录。" />
+                                            </WrapPanel>
+                                            <WrapPanel Name="TabRow">
+                                                <RadioButton Name="SummaryTab" Content="作品概览" Style="{DynamicResource TideTab}" IsChecked="True" />
+                                                <RadioButton Name="NexusTab" Content="VNDB 详情" Style="{DynamicResource TideTab}"
+                                                             Visibility="{PluginSettings Plugin=VNDBNexus, Path=IsControlVisible, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                <RadioButton Name="AtlasTab" Content="角色图鉴" Style="{DynamicResource TideTab}"
+                                                             Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.ToTop}" CommandParameter="{Binding ElementName=PART_ScrollViewHost}"
+                                                             Visibility="{Binding ElementName=TsukishioCast_Shelf, Path=Content.HasCast, FallbackValue=Collapsed}" />
+                                                <Button Name="GalleryButton" Style="{DynamicResource TideFlat}" FontWeight="SemiBold" FontSize="16" Content="游戏画廊  ↗" VerticalAlignment="Center" Padding="3,11"
+                                                        Visibility="{Binding ElementName=TsukishioCast_Shelf, Path=Content.HasGallery, FallbackValue=Collapsed}" Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Gallery}" />
+                                            </WrapPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </StackPanel>
+                                <ScrollViewer x:Name="PART_ScrollViewHost" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="0,15,7,22">
+                                    <Grid>
+                                        <StackPanel Name="Summary">
+                                            <StackPanel Name="Reading">
+                                                <StackPanel Name="PART_ElemDescription">
+                                                    <DockPanel Margin="0,0,0,15">
+                                                        <Path Data="M12,5 Q6,1 1,4 V20 Q6,17 12,21 Q18,17 23,20 V4 Q18,1 12,5 V21" Stretch="Uniform" Width="20" Height="20" Stroke="{DynamicResource TideMint}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.6" Margin="0,0,10,0" />
+                                                        <TextBlock Text="故事简介" Style="{DynamicResource TideChapter}" />
+                                                    </DockPanel>
+                                                    <HtmlTextView Name="PART_HtmlDescription" HtmlFontSize="{DynamicResource TideReadingSize}"
+                                                                  HtmlFontFamily="{DynamicResource TideReadingFace}" HtmlForeground="{DynamicResource TextColor}"
+                                                                  LinkForeground="{DynamicResource GlyphColor}" HorizontalAlignment="Stretch"
+                                                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                                                  pbeh:FocusBahaviors.BlockBringIntoViewRequest="True" />
+                                                </StackPanel>
+                                                <StackPanel Name="PART_ElemNotes" Margin="0,24,0,0">
+                                                    <DockPanel Margin="0,0,0,15">
+                                                        <Path Data="M13,3 H3 V21 H21 V11 M8,16 L9,12 L19,2 L22,5 L12,15 Z M17,4 L20,7" Stretch="Uniform" Width="20" Height="20" Stroke="{DynamicResource TideMint}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.6" Margin="0,0,10,0" />
+                                                        <TextBlock Text="游玩笔记" Style="{DynamicResource TideChapter}" />
+                                                    </DockPanel>
+                                                    <TextBox Name="PART_TextNotes" FontFamily="{DynamicResource TideFace}" FontSize="16" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0" AcceptsReturn="True" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <Border Name="Archive" CornerRadius="12" Background="#17253B" Margin="0,18,0,0" Padding="12,17,5,17" VerticalAlignment="Top">
+                                                <StackPanel>
+                                                    <StackPanel.Resources>
+                                                        <Style TargetType="ItemsControl">
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></Setter.Value></Setter>
+                                                        </Style>
+                                                        <Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+                                                            <Setter Property="Foreground" Value="{DynamicResource TideMuted}" />
+                                                            <Setter Property="FontFamily" Value="{DynamicResource TideFace}" />
+                                                            <Setter Property="Margin" Value="0,5,18,5" />
+                                                            <Setter Property="VerticalAlignment" Value="Top" />
+                                                        </Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource PropertyItemButton}" />
+                                                    </StackPanel.Resources>
+                                                    <DockPanel Margin="0,0,0,15">
+                                                        <Path Data="M3,2 H21 V22 H3Z M7,7 H17 M7,12 H17 M7,17 H12" Stretch="Uniform" Width="20" Height="20" Stroke="{DynamicResource TideMint}" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="1.6" Margin="0,0,10,0" />
+                                                        <TextBlock Text="作品资料" Style="{DynamicResource TideChapter}" />
+                                                    </DockPanel>
+                                                    <GridEx ColumnCount="2" StarColumns="1" RowCount="25" AutoLayoutColumns="2">
+                                                        <Grid.Resources>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                <Setter Property="FontFamily" Value="{DynamicResource TideFace}" />
+                                                                <Setter Property="FontSize" Value="15" />
+                                                            </Style>
+                                                        </Grid.Resources>
+                                                        <Label Name="PART_ElemDevelopers" Content="{DynamicResource LOCDeveloperLabel}" />
+                                                        <ItemsControl Name="PART_ItemsDevelopers" />
+
+                                                        <Label Name="PART_ElemPublishers" Content="{DynamicResource LOCPublisherLabel}" />
+                                                        <ItemsControl Name="PART_ItemsPublishers" />
+
+                                                        <Label Name="PART_ElemReleaseDate" Content="{DynamicResource LOCGameReleaseDateTitle}" />
+                                                        <Button Name="PART_ButtonReleaseDate" VerticalAlignment="Center" />
+
+                                                        <Label Name="PART_ElemCompletionStatus" Content="{DynamicResource LOCCompletionStatus}" />
+                                                        <Button Name="PART_ButtonCompletionStatus" VerticalAlignment="Center" />
+
+                                                        <Label Name="PART_ElemInstallSize" Content="{DynamicResource LOCInstallSizeLabel}" />
+                                                        <TextBlock Name="PART_TextInstallSize" VerticalAlignment="Center" TextWrapping="Wrap" />
+
+                                                        <Label Name="PART_ElemPlayTime" Content="{DynamicResource LOCTimePlayed}" />
+                                                        <TextBlock Name="PART_TextPlayTime" VerticalAlignment="Center" TextWrapping="Wrap" />
+
+                                                        <Label Name="PART_ElemRecentActivity" Content="{DynamicResource LOCRecentActivityLabel}" />
+                                                        <TextBlock Name="PART_TextRecentActivity" VerticalAlignment="Center" TextWrapping="Wrap" />
+
+                                                        <Label Name="PART_ElemLastPlayed" Content="{DynamicResource LOCLastPlayed}" />
+                                                        <TextBlock Name="PART_TextLastActivity" VerticalAlignment="Center" TextWrapping="Wrap" />
+
+                                                        <Label Name="PART_ElemUserScore" Content="{DynamicResource LOCUserScore}" />
+                                                        <TextBlock Name="PART_TextUserScore" VerticalAlignment="Center" Style="{DynamicResource TextBlockGameScore}" />
+
+                                                        <Label Name="PART_ElemCommunityScore" Content="{DynamicResource LOCCommunityScore}" />
+                                                        <TextBlock Name="PART_TextCommunityScore" VerticalAlignment="Center" Style="{DynamicResource TextBlockGameScore}" />
+
+                                                        <Label Name="PART_ElemCriticScore" Content="{DynamicResource LOCCriticScore}" />
+                                                        <TextBlock Name="PART_TextCriticScore" VerticalAlignment="Center" Style="{DynamicResource TextBlockGameScore}" />
+
+                                                        <Label Name="PART_ElemSeries" Content="{DynamicResource LOCSeriesLabel}" />
+                                                        <ItemsControl Name="PART_ItemsSeries" />
+
+                                                        <Label Name="PART_ElemPlatform" Content="{DynamicResource LOCPlatformTitle}" />
+                                                        <ItemsControl Name="PART_ItemsPlatforms" />
+
+                                                        <Label Name="PART_ElemGenres" Content="{DynamicResource LOCGenreLabel}" />
+                                                        <ItemsControl Name="PART_ItemsGenres"  />
+
+                                                        <Label Name="PART_ElemCategories" Content="{DynamicResource LOCGameCategoriesTitle}" />
+                                                        <ItemsControl Name="PART_ItemsCategories" />
+
+                                                        <Label Name="PART_ElemFeatures" Content="{DynamicResource LOCFeaturesLabel}" />
+                                                        <ItemsControl Name="PART_ItemsFeatures" />
+
+                                                        <Label Name="PART_ElemTags" Content="{DynamicResource LOCTagsLabel}" />
+                                                        <ItemsControl Name="PART_ItemsTags" />
+
+                                                        <Label Name="PART_ElemLinks" Content="{DynamicResource LOCLinksLabel}" />
+                                                        <ItemsControl Name="PART_ItemsLinks" />
+
+                                                        <Label Name="PART_ElemLibrary" Content="{DynamicResource LOCGameProviderTitle}" />
+                                                        <Button Name="PART_ButtonLibrary" VerticalAlignment="Center" />
+
+                                                        <Label Name="PART_ElemSource" Content="{DynamicResource LOCSourceLabel}" />
+                                                        <Button Name="PART_ButtonSource" VerticalAlignment="Center" />
+
+                                                        <Label Name="PART_ElemRegion" Content="{DynamicResource LOCRegionLabel}" />
+                                                        <ItemsControl Name="PART_ItemsRegions" />
+
+                                                        <Label Name="PART_ElemAgeRating" Content="{DynamicResource LOCAgeRatingLabel}" />
+                                                        <ItemsControl Name="PART_ItemsAgeRatings" />
+
+                                                        <Label Name="PART_ElemVersion" Content="{DynamicResource LOCVersionLabel}" />
+                                                        <Button Name="PART_ButtonVersion" VerticalAlignment="Center" />
+
+                                                        <Label Name="PART_ElemAdded" Content="{DynamicResource LOCDateAddedLabel}" />
+                                                        <TextBlock Name="PART_TextAdded" VerticalAlignment="Center" TextWrapping="Wrap" />
+
+                                                        <Label Name="PART_ElemInstallDirectory" Content="{DynamicResource LOCGameInstallDirTitle}" />
+                                                        <Button Name="PART_ButtonInstallDirectory" VerticalAlignment="Center" />
+                                                    </GridEx>
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+                                        <ContentControl x:Name="TsukishioCast_Shelf" DataContext="{Binding ElementName=VNDBNexus_VndbVisualNovelViewControl, Path=Content}" Visibility="Collapsed" />
+                                        <Grid Name="Atlas" DataContext="{Binding ElementName=TsukishioCast_Shelf, Path=Content}" Visibility="Collapsed">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="1.93*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                            <WrapPanel Grid.ColumnSpan="2" Margin="0,0,0,15" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding CountLabel}" FontSize="19" FontWeight="SemiBold" FontFamily="{DynamicResource TideJapanese}" Foreground="{DynamicResource TideGold}" Margin="0,0,26,0" VerticalAlignment="Center" />
+                                                <CheckBox Name="FilterSpoilers" IsChecked="{Binding HideSpoilers, Mode=TwoWay}" Content="隐藏剧透" Margin="0,0,23,0" VerticalAlignment="Center" Cursor="Hand" />
+                                                <Button Name="Rename" Content="编辑本地名称" Style="{DynamicResource TideFlat}" Command="{Binding Edit}" ToolTip="分别为当前角色和声优保存日文、中文、罗马音、英文别名" />
+                                                <Button Name="DisplayInStage" Visibility="Collapsed" Content="在立绘中展示  ↗" Style="{DynamicResource TideFlat}" Command="{Binding OnStage}" CommandParameter="{Binding ElementName=SummaryTab}" Foreground="{DynamicResource TideGold}" />
+                                            </WrapPanel>
+                                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Name="FilterNotice" Visibility="Collapsed" Margin="0,35,0,50" TextWrapping="Wrap" Text="这部作品的角色均标注了剧透。取消勾选「隐藏剧透」后可查看。" Foreground="{DynamicResource TideMuted}" FontSize="16" />
+                                            <StackPanel Name="Cards" Grid.Row="1">
+                                                <ItemsControl Name="CardItems" ItemsSource="{Binding Page}" ItemTemplate="{DynamicResource TideCard}">
+                                                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                                </ItemsControl>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding HasPages}" Margin="0,0,0,14">
+                                                    <Button Style="{DynamicResource TideFlat}" Content="‹   上一页" Command="{Binding Prev}" />
+                                                    <TextBlock Text="{Binding Counter}" FontFamily="Georgia" Foreground="{DynamicResource TideGold}" VerticalAlignment="Center" Margin="20,0" FontSize="16" />
+                                                    <Button Style="{DynamicResource TideFlat}" Content="下一页   ›" Command="{Binding Next}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <Border Name="Profile" Grid.Row="1" Grid.Column="1" BorderBrush="#526474" BorderThickness="1" Background="#182634" CornerRadius="7" VerticalAlignment="Top" Margin="0,0,0,14">
+                                                <StackPanel>
+                                                    <Grid Name="ProfileTop" Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter='Min(510, Max(171, x*0.69))'}" ClipToBounds="True">
+                                                        <Border Background="{Binding Current.Tint}" CornerRadius="6,6,0,0" />
+                                                        <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00FFF1DC" Offset="0"/><GradientStop Color="#CBFFE4B9" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+                                                        <Image Source="{ThemeFile 'Images/Seigaiha.png'}" Stretch="Fill" Height="106" VerticalAlignment="Bottom" />
+                                                        <Viewbox Margin="6,8,6,-30"><Grid Width="292" Height="292"><Ellipse Fill="#86FFF2CC" Margin="10"/><Ellipse Stroke="#E0FFEDC4" /></Grid></Viewbox>
+                                                        <Path Name="ProfileFallback" Visibility="Collapsed" Data="{StaticResource TideMoon}" Fill="#8442505D" Width="60" Height="60" Stretch="Uniform" />
+                                                        <Image Source="{Binding StageImage}" VerticalAlignment="Bottom" Stretch="Uniform" RenderOptions.BitmapScalingMode="Fant" Margin="0,9,0,0" />
+                                                        <Border Background="#BF5646" Padding="11,6" CornerRadius="3" Margin="14" HorizontalAlignment="Left" VerticalAlignment="Top"><TextBlock Text="{Binding Current.Role}" FontSize="14" Foreground="#FFF7D9" /></Border>
+                                                    </Grid>
+                                                    <StackPanel Margin="22,18,22,15">
+                                                        <TextBlock Name="ProfileName" ToolTip="{Binding Current.Hint}" Text="{Binding Current.Title}" FontSize="26" Foreground="#FFF6E6" TextWrapping="Wrap" FontFamily="{DynamicResource TideJapanese}" FontWeight="SemiBold" />
+                                                        <TextBlock Text="{Binding Current.Subtitle}" Foreground="{DynamicResource TideGold}" FontSize="15" FontFamily="{DynamicResource TideFace}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                                        <Border Height="1" Margin="0,13" Background="#445365" />
+                                                        <TextBlock Name="ProfileVoice" Text="{Binding Current.VoiceLabel}" FontFamily="{DynamicResource TideFace}" Foreground="#F6E3B9" FontSize="17" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding Current.Details}" Foreground="#C3CED9" Margin="0,7,0,0" FontSize="15" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding Current.Notice}" Foreground="#E0BD90" Margin="0,3,0,4" FontSize="13" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding Current.Traits}" Margin="0,4,0,0" Foreground="#A6D5CF" FontSize="14" TextWrapping="Wrap" LineHeight="22" />
+                                                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="164" Margin="0,14,0,10">
+                                                            <TextBlock Text="{Binding Current.Bio}" TextWrapping="Wrap" FontFamily="{DynamicResource TideFace}" FontSize="16" LineHeight="26" Foreground="#E5E9EE" />
+                                                        </ScrollViewer>
+                                                        <WrapPanel>
+                                                            <Button Content="VNDB 角色  ↗" Style="{DynamicResource TideFlat}" ToolTip="{Binding Current.Hint}" Command="{Binding Open}" Foreground="{DynamicResource TideGold}" />
+                                                            <Button Name="VoiceLink" Content="声优  ↗" Style="{DynamicResource TideFlat}" Command="{Binding OpenVoice}" />
+                                                        </WrapPanel>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                        <ContentControl x:Name="VNDBNexus_VndbVisualNovelViewControl" HorizontalContentAlignment="Stretch" FontWeight="Normal" Visibility="Collapsed">
+                                            <!-- Only scope the captions to Nexus. Do not change add-on preferences or external translations. -->
+                                            <ContentControl.Resources>
+                                                <FontFamily x:Key="FontFamily">Microsoft YaHei UI</FontFamily>
+                                                <sys:Double x:Key="FontSize">15</sys:Double>
+                                                <sys:String x:Key="LOC_VndbNexus_InformationLabel">基本信息</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharactersLabel">角色</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_ReleasesLabel">发行版本</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_ScreenshotsLabel">截图</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_VisualNovelTitlesLabel">各语言标题</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_VisualNovelAliasesLabel">别名</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_PlayTimeLabel">预计时长</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_VisualNovelRelationsLabel">关联作品</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_VisualNovelsShowUnnoficial">显示非官方作品</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_VotesLabel">玩家评分</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_ReviewsLabel">查看评论</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_LinksLabel">外部链接</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_DescriptionLabel">简介</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_TagsLabel">标签</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_RefreshDataLabel">刷新 VNDB 数据</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_TagsDisplayTypeOption">显示方式</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CategoriesLabel">分类</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_TagsContentCategory">内容</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_TagsTechnicalCategory">技术</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_TagsSexualCategory">成人</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_SpoilerLevelsLabel">剧透程度</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_SpoilerLevelNone">无剧透</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_SpoilerLevelMinimum">轻微</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_SpoilerLevelMajor">重大</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_TagMinimumScore">最低分数</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_MaximumSpoilerLevel">剧透上限</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_MaximumViolenceLevel">暴力等级上限</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_MaximumSexualityLevel">成人内容等级上限</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_UnofficialReleaseLabel">[非官方]</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTypeMainCharacters">主要角色</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTypeMakeAppearance">客串</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTypeProtagonist">主角</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTypeSideCharacters">配角</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsAliases">别名</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsBirthday">生日</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsBody">体型</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsClothes">服装</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsEngagesIn">行为</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsEngagesInSexual">行为（成人）</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsEyes">眼睛</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsHair">头发</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsItems">物品</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsMeasurements">三围</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsPersonality">性格</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsRole">身份</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsSubjectOf">经历</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsSubjectOfSexual">经历（成人）</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterTraitsVoicedBy">配音</sys:String>
+                                                <sys:String x:Key="LOC_VndbNexus_CharacterShowSexualTraits">显示成人特征</sys:String>
+                                            </ContentControl.Resources>
+                                        </ContentControl>
+                                    </Grid>
+                                </ScrollViewer>
+                            </DockPanel>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition SourceName="NexusTab" Property="IsChecked" Value="True" />
+                                <Condition SourceName="NexusTab" Property="Visibility" Value="Visible" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Summary" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="VNDBNexus_VndbVisualNovelViewControl" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <Trigger SourceName="PART_ElemDescription" Property="Visibility" Value="Collapsed">
+                            <Setter TargetName="PART_ElemNotes" Property="Margin" Value="0" />
+                        </Trigger>
+                        <Trigger Property="DataContext" Value="{x:Null}">
+                            <Setter TargetName="Drawer" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Empty" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition SourceName="AtlasTab" Property="IsChecked" Value="True" />
+                                <Condition SourceName="AtlasTab" Property="Visibility" Value="Visible" />
+                                <Condition SourceName="NexusTab" Property="Visibility" Value="Visible" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Summary" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Atlas" Property="Visibility" Value="Visible" />
+                            <!--compact-->
+                        </MultiTrigger>
+                        <DataTrigger Binding="{Binding ElementName=TsukishioCast_Shelf, Path=Content.StageImage}" Value="{x:Null}">
+                            <Setter TargetName="ProfileFallback" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <Trigger SourceName="DisplayTools" Property="Visibility" Value="Collapsed">
+                            <Setter TargetName="FilterNotice" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Profile" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Rename" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="DisplayInStage" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Current.StaffKey}" Value="">
+                            <Setter TargetName="VoiceLink" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ActualWidth, ElementName=PART_ScrollViewHost, Converter={StaticResource MathConverter}, ConverterParameter='x &lt; 1030'}" Value="True">
+                            <Setter TargetName="DisplayTools" Property="DockPanel.Dock" Value="Top" />
+                            <Setter TargetName="DisplayTools" Property="HorizontalAlignment" Value="Left" />
+                            <Setter TargetName="Profile" Property="Grid.Column" Value="0" />
+                            <Setter TargetName="Profile" Property="Grid.ColumnSpan" Value="2" />
+                            <Setter TargetName="Cards" Property="Grid.Row" Value="2" />
+                            <Setter TargetName="Cards" Property="Grid.ColumnSpan" Value="2" />
+                            <Setter TargetName="ProfileTop" Property="Height" Value="170" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ActualWidth, ElementName=PART_ScrollViewHost, Converter={StaticResource MathConverter}, ConverterParameter='x &lt; 710'}" Value="True">
+                            <Setter TargetName="CardItems" Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></Setter.Value></Setter>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ActualWidth, ElementName=PART_ScrollViewHost, Converter={StaticResource MathConverter}, ConverterParameter='x &lt; 385'}" Value="True">
+                            <Setter TargetName="CardItems" Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><UniformGrid Columns="1" /></ItemsPanelTemplate></Setter.Value></Setter>
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

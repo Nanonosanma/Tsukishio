@@ -1,0 +1,217 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite">
+
+    <Color x:Key="TextColor">#F5F1EA</Color>
+    <Color x:Key="TextColorDarker">#A6B6CC</Color>
+    <Color x:Key="TextColorDark">#18202C</Color>
+    <Color x:Key="MainColor">#273749</Color>
+    <Color x:Key="MainColorDark">#0D1521</Color>
+    <Color x:Key="HoverColor">#514432</Color>
+    <Color x:Key="GlyphColor">#F2D19A</Color>
+    <Color x:Key="HighlightGlyphColor">#55D3AC71</Color>
+    <Color x:Key="PopupBackgroundColor">#18233A</Color>
+    <Color x:Key="PopupBorderColor">#3B526E</Color>
+    <Color x:Key="BackgroundToneColor">#1B293A</Color>
+    <Color x:Key="GridItemBackgroundColor">#152238</Color>
+    <Color x:Key="PanelSeparatorColor">#394657</Color>
+    <Color x:Key="WindowPanelSeparatorColor">#32415A</Color>
+    <Color x:Key="DataChangeNotifColor">#F6C698</Color>
+    <SolidColorBrush x:Key="TextBrush" Color="#F5F1EA" />
+    <SolidColorBrush x:Key="TextBrushDarker" Color="#A6B6CC" />
+    <SolidColorBrush x:Key="TextBrushDark" Color="#18202C" />
+    <SolidColorBrush x:Key="NormalBrush" Color="#273749" />
+    <SolidColorBrush x:Key="NormalBrushDark" Color="#0D1521" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#55D3AC71" />
+    <SolidColorBrush x:Key="GlyphBrush" Color="#F2D19A" />
+    <SolidColorBrush x:Key="HighlightGlyphBrush" Color="#55D3AC71" />
+    <SolidColorBrush x:Key="PopupBorderBrush" Color="#3B526E" />
+    <SolidColorBrush x:Key="TooltipBackgroundBrush" Color="#1B293A" />
+    <SolidColorBrush x:Key="GridItemBackgroundBrush" Color="#152238" />
+    <SolidColorBrush x:Key="PanelSeparatorBrush" Color="#394657" />
+    <SolidColorBrush x:Key="WindowPanelSeparatorBrush" Color="#32415A" />
+    <SolidColorBrush x:Key="CheckBoxCheckMarkBkBrush" Color="#0D1521" />
+    <SolidColorBrush x:Key="DataChangeNotifBrush" Color="#F6C698" />
+    <SolidColorBrush x:Key="NormalBorderBrush" Color="#445779" />
+    <SolidColorBrush x:Key="PopupBackgroundBrush" Color="#18233A" />
+    <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="#263649" />
+    <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+    <Thickness x:Key="SidebarItemPadding">10</Thickness>
+    <LinearGradientBrush x:Key="ExpanderBackgroundBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+        <GradientStop Color="#243957" Offset="0" /><GradientStop Color="#00243957" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="WindowBackgourndBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#17263E" Offset="0" /><GradientStop Color="#0C1322" Offset="0.72" />
+    </LinearGradientBrush>
+    <FontFamily x:Key="TideFace">Segoe UI, Microsoft YaHei UI, Yu Gothic UI, Microsoft JhengHei UI</FontFamily>
+    <FontFamily x:Key="TideReadingFace">Microsoft YaHei UI</FontFamily>
+    <sys:Double x:Key="TideReadingSize">17</sys:Double>
+    <!-- 详情页背景图默认不透明度：0.00 = 完全透明，1.00 = 原图。修改后重启 Playnite。 -->
+    <sys:Double x:Key="TideArtOpacity">1.00</sys:Double>
+    <SolidColorBrush x:Key="TideMuted" Color="#A7B7C8" />
+    <SolidColorBrush x:Key="TidePaper" Color="#101A27" />
+    <SolidColorBrush x:Key="TideMint" Color="#F2D19A" />
+    <SolidColorBrush x:Key="TideGold" Color="#F1D29D" />
+    <Geometry x:Key="TideMoon">M15,1 A12,12 0 1 0 25,16 A10.4,10.4 0 0 1 15,1Z M21,0 Q21,6 27,6 Q21,6 21,12 Q21,6 15,6 Q21,6 21,0Z</Geometry>
+    <Geometry x:Key="TideHeart">M10,18 C7,15 0,10 0,5 A5,5 0 0 1 10,4 A5,5 0 0 1 20,5 C20,10 13,15 10,18Z</Geometry>
+    <LinearGradientBrush x:Key="TideSky" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#101C41" Offset="0" /><GradientStop Color="#305986" Offset="0.32" />
+        <GradientStop Color="#9B91B4" Offset="0.5" /><GradientStop Color="#F2B1A4" Offset="0.62" />
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="TideGlow">
+        <GradientStop Color="#B7FFEECC" Offset="0" /><GradientStop Color="#4DD7F7FE" Offset="0.23" />
+        <GradientStop Color="#00B2E5FF" Offset="1" />
+    </RadialGradientBrush>
+    <LinearGradientBrush x:Key="TideSea" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#A08EAC" Offset="0" /><GradientStop Color="#356A8B" Offset="0.23" />
+        <GradientStop Color="#132944" Offset="1" />
+    </LinearGradientBrush>
+    <DrawingBrush x:Key="TideCoast" Viewbox="0,0,1600,520" ViewboxUnits="Absolute" AlignmentX="Right" Stretch="UniformToFill">
+        <DrawingBrush.Drawing>
+            <DrawingGroup ClipGeometry="M0,0 H1600 V520 H0Z">
+                <GeometryDrawing Brush="{StaticResource TideSky}" Geometry="M0,0 H1600 V520 H0Z" />
+                <GeometryDrawing Brush="{StaticResource TideGlow}"><GeometryDrawing.Geometry><EllipseGeometry Center="1220,158" RadiusX="338" RadiusY="338" /></GeometryDrawing.Geometry></GeometryDrawing>
+                <GeometryDrawing Brush="#6DC8E3FF" Geometry="M101,186 l1,0 0,1 -1,0Z M664,42 l1,0 0,1 -1,0Z M103,137 l1,0 0,1 -1,0Z M1088,6 l1,0 0,1 -1,0Z M342,149 l1,0 0,1 -1,0Z M912,212 l1,0 0,1 -1,0Z M903,250 l1,0 0,1 -1,0Z M610,71 l1,0 0,1 -1,0Z M1042,61 l1,0 0,1 -1,0Z M1477,216 l1,0 0,1 -1,0Z M283,202 l1,0 0,1 -1,0Z M1374,240 l1,0 0,1 -1,0Z M892,172 l1,0 0,1 -1,0Z M918,151 l1,0 0,1 -1,0Z M204,244 l1,0 0,1 -1,0Z M665,110 l1,0 0,1 -1,0Z M1294,207 l1,0 0,1 -1,0Z M478,198 l1,0 0,1 -1,0Z M645,106 l1,0 0,1 -1,0Z M611,147 l1,0 0,1 -1,0Z M389,80 l1,0 0,1 -1,0Z M854,180 l1,0 0,1 -1,0Z M1175,74 l1,0 0,1 -1,0Z M1496,13 l1,0 0,1 -1,0Z M94,218 l1,0 0,1 -1,0Z M571,252 l1,0 0,1 -1,0Z M606,102 l1,0 0,1 -1,0Z M668,168 l1,0 0,1 -1,0Z M458,76 l1,0 0,1 -1,0Z M237,49 l1,0 0,1 -1,0Z M462,35 l1,0 0,1 -1,0Z M955,99 l1,0 0,1 -1,0Z M1133,188 l1,0 0,1 -1,0Z M408,110 l1,0 0,1 -1,0Z M1166,50 l1,0 0,1 -1,0Z M1204,88 l1,0 0,1 -1,0Z M877,107 l1,0 0,1 -1,0Z M977,62 l1,0 0,1 -1,0Z M490,74 l1,0 0,1 -1,0Z M540,239 l1,0 0,1 -1,0Z M272,217 l1,0 0,1 -1,0Z M1502,78 l1,0 0,1 -1,0Z M1085,105 l1,0 0,1 -1,0Z M573,253 l1,0 0,1 -1,0Z M1543,196 l1,0 0,1 -1,0Z M543,229 l1,0 0,1 -1,0Z M162,47 l1,0 0,1 -1,0Z M1190,51 l1,0 0,1 -1,0Z M1584,244 l1,0 0,1 -1,0Z M1329,163 l1,0 0,1 -1,0Z M1243,13 l1,0 0,1 -1,0Z M1352,133 l1,0 0,1 -1,0Z M958,33 l1,0 0,1 -1,0Z M455,178 l1,0 0,1 -1,0Z M903,56 l1,0 0,1 -1,0Z" />
+                <GeometryDrawing Brush="#9EE1F5FF" Geometry="M320,20 l1.6,0 0,1.6 -1.6,0Z M360,219 l1.6,0 0,1.6 -1.6,0Z M807,226 l1.6,0 0,1.6 -1.6,0Z M882,101 l1.6,0 0,1.6 -1.6,0Z M703,122 l1.6,0 0,1.6 -1.6,0Z M533,9 l1.6,0 0,1.6 -1.6,0Z M477,116 l1.6,0 0,1.6 -1.6,0Z M1228,28 l1.6,0 0,1.6 -1.6,0Z M627,70 l1.6,0 0,1.6 -1.6,0Z M956,74 l1.6,0 0,1.6 -1.6,0Z M12,194 l1.6,0 0,1.6 -1.6,0Z M705,118 l1.6,0 0,1.6 -1.6,0Z M1211,247 l1.6,0 0,1.6 -1.6,0Z M918,159 l1.6,0 0,1.6 -1.6,0Z M891,47 l1.6,0 0,1.6 -1.6,0Z M448,145 l1.6,0 0,1.6 -1.6,0Z M1328,58 l1.6,0 0,1.6 -1.6,0Z M1442,97 l1.6,0 0,1.6 -1.6,0Z M241,229 l1.6,0 0,1.6 -1.6,0Z M97,38 l1.6,0 0,1.6 -1.6,0Z M229,211 l1.6,0 0,1.6 -1.6,0Z M1253,205 l1.6,0 0,1.6 -1.6,0Z M1562,95 l1.6,0 0,1.6 -1.6,0Z M1355,199 l1.6,0 0,1.6 -1.6,0Z M967,66 l1.6,0 0,1.6 -1.6,0Z M338,85 l1.6,0 0,1.6 -1.6,0Z M1230,196 l1.6,0 0,1.6 -1.6,0Z M1452,40 l1.6,0 0,1.6 -1.6,0Z M255,167 l1.6,0 0,1.6 -1.6,0Z M1067,221 l1.6,0 0,1.6 -1.6,0Z M206,12 l1.6,0 0,1.6 -1.6,0Z M210,162 l1.6,0 0,1.6 -1.6,0Z M350,147 l1.6,0 0,1.6 -1.6,0Z M1551,73 l1.6,0 0,1.6 -1.6,0Z M290,81 l1.6,0 0,1.6 -1.6,0Z M30,243 l1.6,0 0,1.6 -1.6,0Z M1408,40 l1.6,0 0,1.6 -1.6,0Z M1092,242 l1.6,0 0,1.6 -1.6,0Z M657,10 l1.6,0 0,1.6 -1.6,0Z M299,199 l1.6,0 0,1.6 -1.6,0Z M1420,199 l1.6,0 0,1.6 -1.6,0Z M1158,240 l1.6,0 0,1.6 -1.6,0Z M302,223 l1.6,0 0,1.6 -1.6,0Z M822,42 l1.6,0 0,1.6 -1.6,0Z M866,250 l1.6,0 0,1.6 -1.6,0Z M318,132 l1.6,0 0,1.6 -1.6,0Z M724,47 l1.6,0 0,1.6 -1.6,0Z M780,128 l1.6,0 0,1.6 -1.6,0Z M1093,205 l1.6,0 0,1.6 -1.6,0Z M1312,124 l1.6,0 0,1.6 -1.6,0Z M1170,134 l1.6,0 0,1.6 -1.6,0Z M1285,59 l1.6,0 0,1.6 -1.6,0Z M385,98 l1.6,0 0,1.6 -1.6,0Z M1201,176 l1.6,0 0,1.6 -1.6,0Z M285,235 l1.6,0 0,1.6 -1.6,0Z" />
+                <GeometryDrawing Brush="#CDF8ECDA" Geometry="M1383,64 l2.4,0 0,2.4 -2.4,0Z M1397,153 l2.4,0 0,2.4 -2.4,0Z M1381,84 l2.4,0 0,2.4 -2.4,0Z M1366,174 l2.4,0 0,2.4 -2.4,0Z M468,91 l2.4,0 0,2.4 -2.4,0Z M177,133 l2.4,0 0,2.4 -2.4,0Z M275,165 l2.4,0 0,2.4 -2.4,0Z M693,239 l2.4,0 0,2.4 -2.4,0Z M87,79 l2.4,0 0,2.4 -2.4,0Z M1335,122 l2.4,0 0,2.4 -2.4,0Z M357,126 l2.4,0 0,2.4 -2.4,0Z M268,214 l2.4,0 0,2.4 -2.4,0Z M357,61 l2.4,0 0,2.4 -2.4,0Z M695,192 l2.4,0 0,2.4 -2.4,0Z M672,89 l2.4,0 0,2.4 -2.4,0Z M678,139 l2.4,0 0,2.4 -2.4,0Z M524,76 l2.4,0 0,2.4 -2.4,0Z M716,242 l2.4,0 0,2.4 -2.4,0Z M1557,160 l2.4,0 0,2.4 -2.4,0Z M1134,33 l2.4,0 0,2.4 -2.4,0Z M652,203 l2.4,0 0,2.4 -2.4,0Z M1244,145 l2.4,0 0,2.4 -2.4,0Z M1349,158 l2.4,0 0,2.4 -2.4,0Z M899,79 l2.4,0 0,2.4 -2.4,0Z M839,36 l2.4,0 0,2.4 -2.4,0Z M646,31 l2.4,0 0,2.4 -2.4,0Z M1245,24 l2.4,0 0,2.4 -2.4,0Z M1419,64 l2.4,0 0,2.4 -2.4,0Z M710,123 l2.4,0 0,2.4 -2.4,0Z M237,72 l2.4,0 0,2.4 -2.4,0Z M1211,34 l2.4,0 0,2.4 -2.4,0Z M1316,104 l2.4,0 0,2.4 -2.4,0Z M97,12 l2.4,0 0,2.4 -2.4,0Z M435,106 l2.4,0 0,2.4 -2.4,0Z M496,194 l2.4,0 0,2.4 -2.4,0Z M263,110 l2.4,0 0,2.4 -2.4,0Z M540,140 l2.4,0 0,2.4 -2.4,0Z M551,124 l2.4,0 0,2.4 -2.4,0Z M1399,220 l2.4,0 0,2.4 -2.4,0Z M677,137 l2.4,0 0,2.4 -2.4,0Z M283,158 l2.4,0 0,2.4 -2.4,0Z M874,77 l2.4,0 0,2.4 -2.4,0Z M837,142 l2.4,0 0,2.4 -2.4,0Z M560,125 l2.4,0 0,2.4 -2.4,0Z M1383,234 l2.4,0 0,2.4 -2.4,0Z M307,175 l2.4,0 0,2.4 -2.4,0Z M362,136 l2.4,0 0,2.4 -2.4,0Z M658,86 l2.4,0 0,2.4 -2.4,0Z M413,213 l2.4,0 0,2.4 -2.4,0Z M676,20 l2.4,0 0,2.4 -2.4,0Z M16,247 l2.4,0 0,2.4 -2.4,0Z M1529,227 l2.4,0 0,2.4 -2.4,0Z M1470,181 l2.4,0 0,2.4 -2.4,0Z M1150,128 l2.4,0 0,2.4 -2.4,0Z M1456,129 l2.4,0 0,2.4 -2.4,0Z" />
+                <GeometryDrawing Brush="#F5F1DF" Geometry="M931,92 q0,7 7,7 q-7,0 -7,7 q0,-7 -7,-7 q7,0 7,-7Z" />
+                <GeometryDrawing Brush="#F5F1DF" Geometry="M1100,130 q0,5 5,5 q-5,0 -5,5 q0,-5 -5,-5 q5,0 5,-5Z" />
+                <GeometryDrawing Brush="#F5F1DF" Geometry="M1358,67 q0,7 7,7 q-7,0 -7,7 q0,-7 -7,-7 q7,0 7,-7Z" />
+                <GeometryDrawing Brush="#F5F1DF" Geometry="M1500,136 q0,6 6,6 q-6,0 -6,6 q0,-6 -6,-6 q6,0 6,-6Z" />
+                <GeometryDrawing Brush="#F5F1DF" Geometry="M1040,48 q0,4 4,4 q-4,0 -4,4 q0,-4 -4,-4 q4,0 4,-4Z" />
+                <GeometryDrawing Brush="#F5F1DF" Geometry="M800,182 q0,4 4,4 q-4,0 -4,4 q0,-4 -4,-4 q4,0 4,-4Z" />
+                <GeometryDrawing Brush="#F5F1DF" Geometry="M1380,178 q0,5 5,5 q-5,0 -5,5 q0,-5 -5,-5 q5,0 5,-5Z" />
+                <GeometryDrawing Brush="#F5F1DF" Geometry="M539,77 q0,6 6,6 q-6,0 -6,6 q0,-6 -6,-6 q6,0 6,-6Z" />
+                <GeometryDrawing Brush="#7BE6F7FF" Geometry="M828,187 L1015,65 L835,186Z M1409,108 L1512,38 L1414,107Z" />
+                <GeometryDrawing Brush="#34E5FFFE"><GeometryDrawing.Geometry><EllipseGeometry Center="1220,158" RadiusX="57" RadiusY="57" /></GeometryDrawing.Geometry></GeometryDrawing>
+                <GeometryDrawing Brush="#FFF7DD"><GeometryDrawing.Geometry><EllipseGeometry Center="1220,158" RadiusX="51" RadiusY="51" /></GeometryDrawing.Geometry></GeometryDrawing>
+                <GeometryDrawing Brush="#52B3DCED" Geometry="M1150,185 Q1214,177 1240,184 L1312,183 Q1267,190 1140,187Z M988,202 Q1092,193 1140,203 L1182,204 H927Z M1360,157 L1530,152 L1450,158Z" />
+                <GeometryDrawing Brush="#9D717CA7" Geometry="M0,284 L520,240 L720,288 L850,255 L957,276 L1020,267 L1090,289 L1150,296 L1210,306 L1314,280 L1347,284 L1405,260 L1465,276 L1600,225 V350 H0Z" />
+                <GeometryDrawing Brush="#C442597E" Geometry="M0,265 L660,315 L788,275 L884,284 L918,300 L982,293 L1094,319 H1308 L1420,292 L1464,294 L1560,252 L1600,258 V343 H0Z" />
+                <GeometryDrawing Brush="{StaticResource TideSea}" Geometry="M0,321 H1600 V520 H0Z" />
+                <GeometryDrawing Brush="#4589C1D7" Geometry="M960,503 l63,0 -31,2Z M1351,425 l19,0 -9,2Z M954,504 l53,0 -26,2Z M1107,397 l18,0 -9,1Z M1106,340 l20,0 -10,1Z M902,387 l16,0 -8,1Z M1517,352 l14,0 -7,1Z M1325,480 l54,0 -27,2Z M1431,447 l49,0 -24,2Z M725,433 l29,0 -14,2Z M874,457 l10,0 -5,2Z M1014,371 l17,0 -8,1Z M1540,458 l39,0 -19,2Z M1222,373 l25,0 -12,1Z M1435,418 l10,0 -5,2Z M1163,462 l19,0 -9,2Z M756,348 l15,0 -7,1Z M1101,503 l45,0 -22,2Z M1109,392 l26,0 -13,1Z M906,328 l7,0 -3,1Z M1527,503 l8,0 -4,2Z M1438,349 l22,0 -11,1Z M1459,487 l49,0 -24,2Z M1100,366 l16,0 -8,1Z M1455,460 l24,0 -12,2Z M1051,394 l34,0 -17,1Z M1117,469 l32,0 -16,2Z M802,420 l17,0 -8,2Z M725,388 l35,0 -17,1Z M1365,381 l28,0 -14,1Z M773,347 l16,0 -8,1Z M930,337 l20,0 -10,1Z M1284,398 l33,0 -16,1Z M1241,435 l8,0 -4,2Z M1228,363 l18,0 -9,1Z M873,382 l6,0 -3,1Z M1302,384 l24,0 -12,1Z M761,448 l28,0 -14,2Z M1527,419 l30,0 -15,2Z M1390,407 l18,0 -9,1Z M1068,392 l6,0 -3,1Z M1229,377 l4,0 -2,1Z M1225,437 l16,0 -8,2Z M870,340 l12,0 -6,1Z M1454,325 l16,0 -8,1Z M1297,435 l27,0 -13,2Z M1526,410 l32,0 -16,1Z M714,445 l13,0 -6,2Z M935,330 l11,0 -5,1Z M1154,424 l34,0 -17,2Z M942,506 l63,0 -31,2Z M898,372 l26,0 -13,1Z M992,442 l24,0 -12,2Z" />
+                <GeometryDrawing Brush="#4B77B9C9" Geometry="M862,474 l13,0 -6,2Z M763,371 l29,0 -14,1Z M1267,382 l32,0 -16,1Z M930,474 l59,0 -29,2Z M725,343 l26,0 -13,1Z M1505,476 l24,0 -12,2Z M1219,411 l8,0 -4,1Z M1493,454 l8,0 -4,2Z M1031,366 l32,0 -16,1Z M781,474 l43,0 -21,2Z M723,344 l19,0 -9,1Z M926,481 l52,0 -26,2Z M1459,393 l30,0 -15,1Z M962,433 l40,0 -20,2Z M1550,481 l61,0 -30,2Z M1396,459 l9,0 -4,2Z M1480,427 l16,0 -8,2Z M1077,345 l24,0 -12,1Z M945,419 l38,0 -19,2Z M1321,468 l14,0 -7,2Z M1175,331 l12,0 -6,1Z M1085,485 l44,0 -22,2Z M1180,391 l9,0 -4,1Z M1200,466 l15,0 -7,2Z M1424,432 l13,0 -6,2Z M1051,367 l15,0 -7,1Z M1096,407 l17,0 -8,1Z M1400,469 l7,0 -3,2Z M1062,417 l8,0 -4,2Z M833,488 l57,0 -28,2Z M1249,506 l8,0 -4,2Z M1146,405 l30,0 -15,1Z M1524,381 l24,0 -12,1Z M919,360 l15,0 -7,1Z M951,489 l61,0 -30,2Z M1266,405 l29,0 -14,1Z M1478,449 l50,0 -25,2Z M1213,327 l20,0 -10,1Z M1552,432 l44,0 -22,2Z M1148,391 l7,0 -3,1Z M810,412 l37,0 -18,1Z M794,432 l42,0 -21,2Z M1544,396 l18,0 -9,1Z M879,416 l37,0 -18,2Z M1159,472 l10,0 -5,2Z M996,359 l8,0 -4,1Z M1360,374 l21,0 -10,1Z M1383,330 l4,0 -2,1Z M734,473 l50,0 -25,2Z M840,505 l19,0 -9,2Z M1201,504 l14,0 -7,2Z M1145,360 l29,0 -14,1Z M1282,492 l18,0 -9,2Z" />
+                <GeometryDrawing Brush="#D4FFE6CA" Geometry="M1302,406 l5,0 -2,1Z M1172,359 l12,0 -6,1Z M1073,465 l36,0 -18,2Z M1136,422 l26,0 -13,2Z M1200,356 l23,0 -11,1Z M1088,443 l27,0 -13,2Z M1244,411 l40,0 -20,1Z M1220,488 l46,0 -23,2Z M1223,395 l36,0 -18,1Z M1214,467 l12,0 -6,2Z M1052,488 l51,0 -25,2Z M1212,372 l17,0 -8,1Z M1252,483 l48,0 -24,2Z M1116,501 l22,0 -11,2Z M1201,368 l29,0 -14,1Z M1173,364 l6,0 -3,1Z M1169,394 l10,0 -5,1Z M1334,462 l38,0 -19,2Z M1173,372 l21,0 -10,1Z M1190,375 l35,0 -17,1Z M1232,365 l12,0 -6,1Z M1229,415 l18,0 -9,1Z M1218,350 l20,0 -10,1Z M1166,460 l45,0 -22,2Z M1133,456 l31,0 -15,2Z M1262,415 l21,0 -10,2Z M1176,365 l26,0 -13,1Z M1147,465 l43,0 -21,2Z M1097,500 l4,0 -2,2Z M1237,347 l5,0 -2,1Z M1130,415 l5,0 -2,2Z M1245,367 l19,0 -9,1Z M1149,371 l22,0 -11,1Z M1225,349 l24,0 -12,1Z M1252,469 l50,0 -25,2Z M1206,361 l11,0 -5,1Z M1222,359 l28,0 -14,1Z M1268,409 l22,0 -11,1Z M1353,502 l24,0 -12,2Z M1205,367 l6,0 -3,1Z M1196,349 l17,0 -8,1Z M1131,409 l9,0 -4,1Z M1252,486 l24,0 -12,2Z M1318,479 l55,0 -27,2Z M1105,444 l11,0 -5,2Z M1141,394 l18,0 -9,1Z M1147,429 l31,0 -15,2Z M1180,337 l21,0 -10,1Z M1229,426 l17,0 -8,2Z M1204,461 l46,0 -23,2Z M1268,499 l32,0 -16,2Z M1187,437 l25,0 -12,2Z M1285,497 l13,0 -6,2Z" />
+                <GeometryDrawing Brush="#25405F" Geometry="M0,257 L706,298 L796,315 L873,308 L910,323 L1023,334 L960,338 L0,358Z M1600,289 L1455,310 L1353,335 H1600Z" />
+                <GeometryDrawing Brush="#112943" Geometry="M1600,254 L1564,267 L1532,294 L1500,306 L1460,310 L1415,327 L1377,330 L1345,348 L1307,360 L1415,358 L1500,375 L1600,360Z" />
+                <GeometryDrawing Brush="#192E48" Geometry="M1458,319 L1466,239 H1482 L1491,319Z M1465,238 V222 H1483 V238Z M1460,223 L1474,211 L1488,223Z M1473,212 V201 H1475 V212Z M1458,236 H1490 V241 H1458Z M1418,331 V306 L1437,291 L1458,304 V330Z" />
+                <GeometryDrawing Brush="#F4DBB9" Geometry="M1467,225 H1481 V235 H1467Z M1431,310 h5 v6 h-5Z M1472,260 h4 v8 h-4Z M1472,285 h4 v8 h-4Z" />
+                <GeometryDrawing Brush="#3BFFF6CF" Geometry="M1468,225 L1254,249 L1468,235Z" />
+                <GeometryDrawing Brush="{StaticResource TideGlow}"><GeometryDrawing.Geometry><EllipseGeometry Center="1474,230" RadiusX="54" RadiusY="54" /></GeometryDrawing.Geometry></GeometryDrawing>
+                <GeometryDrawing Brush="#101E33" Geometry="M1600,315 L1551,343 L1532,370 L1491,381 L1443,405 L1423,411 L1370,440 L1333,442 L1284,471 L1255,491 L1150,520 H1600Z" />
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <Style x:Key="TideChapter" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#F3F6FF" />
+        <Setter Property="FontFamily" Value="{StaticResource TideFace}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="TideTab" TargetType="RadioButton">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontFamily" Value="{StaticResource TideFace}" />
+        <Setter Property="Foreground" Value="{StaticResource TideMuted}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,0,26,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border Name="Underline" Background="Transparent" BorderThickness="0,0,0,3" Padding="3,16,3,13">
+                        <ContentPresenter VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White" /></Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource TideMint}" />
+                            <Setter TargetName="Underline" Property="BorderBrush" Value="{StaticResource TideMint}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <FontFamily x:Key="TideSerif">Georgia, Yu Mincho, STZhongsong, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="TideJapanese">Yu Mincho, MS Mincho, STZhongsong, Microsoft YaHei UI</FontFamily>
+    <Style x:Key="TideFlat" TargetType="Button">
+        <Setter Property="Foreground" Value="#C3D0DE" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="FontFamily" Value="{StaticResource TideFace}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="4">
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#FFE3AD" /><Setter Property="Background" Value="#333C4D" /></Trigger>
+                <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#474A4F" /></Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="TidePick" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+            <Border Name="Rim" CornerRadius="8" BorderBrush="#48596A" BorderThickness="1.5" Background="#1B293A">
+                <ContentPresenter HorizontalAlignment="Stretch" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Rim" Property="BorderBrush" Value="#EADBC0" /></Trigger>
+                <DataTrigger Binding="{Binding Selected}" Value="True"><Setter TargetName="Rim" Property="BorderBrush" Value="#FFCF82" /><Setter TargetName="Rim" Property="Background" Value="#2F3842" /></DataTrigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <DataTemplate x:Key="TideAvatar">
+        <Button Command="{Binding Pick}" ToolTip="{Binding Title}" Cursor="Hand" Width="66" Height="66" Margin="0,5">
+            <Button.Template><ControlTemplate TargetType="Button">
+                <Grid>
+                    <Ellipse Name="Edge" Stroke="#99C5D1DA" StrokeThickness="1.5" />
+                    <Ellipse Fill="{Binding Tint}" Margin="5" />
+                    <TextBlock Name="Initial" Text="{Binding Number}" FontSize="19" FontFamily="Georgia" Foreground="#253649" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                    <Ellipse Margin="5"><Ellipse.Fill><ImageBrush ImageSource="{Binding Art}" Stretch="UniformToFill" AlignmentY="Top" Viewbox="{Binding AvatarCrop}" /></Ellipse.Fill></Ellipse>
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Art}" Value="{x:Null}"><Setter TargetName="Initial" Property="Visibility" Value="Visible" /></DataTrigger>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="Stroke" Value="White" /></Trigger>
+                    <DataTrigger Binding="{Binding Selected}" Value="True"><Setter TargetName="Edge" Property="Stroke" Value="#FFDC96" /><Setter TargetName="Edge" Property="StrokeThickness" Value="3" /></DataTrigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Button.Template>
+        </Button>
+    </DataTemplate>
+    <DataTemplate x:Key="TideCard">
+        <Button Command="{Binding Pick}" Style="{StaticResource TidePick}" Margin="0,0,16,15" ToolTip="{Binding Hint}">
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <Border Background="{Binding Tint}" CornerRadius="6,6,0,0" Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter='Min(396, Max(125, x*0.79))'}" ClipToBounds="True">
+                    <Grid ClipToBounds="True">
+                        <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00FFEFD9" Offset="0"/><GradientStop Color="#DBF8E9CD" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+                        <Viewbox Stretch="UniformToFill"><Grid Width="300" Height="224" ClipToBounds="True">
+                            <Ellipse Width="214" Height="214" VerticalAlignment="Top" Margin="0,23,0,0" Fill="#59FFF7E3" />
+                            <Ellipse Width="228" Height="228" VerticalAlignment="Top" Margin="0,16,0,0" Stroke="#A2FFF4D7" />
+                            <Image Source="{ThemeFile 'Images/Seigaiha.png'}" Opacity="0.68" VerticalAlignment="Bottom" Stretch="Fill" Height="88" />
+                        </Grid></Viewbox>
+                        <Path Name="Fallback" Visibility="Collapsed" Data="{StaticResource TideMoon}" Fill="#8442505D" Width="42" Height="42" Stretch="Uniform" />
+                        <Image Source="{Binding Art}" Margin="0,7,0,0" Stretch="Uniform" VerticalAlignment="Bottom" RenderOptions.BitmapScalingMode="Fant" />
+                        <TextBlock Margin="14,10" Text="{Binding Number}" Foreground="#B91D2A3A" FontSize="16" FontFamily="Georgia" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                        <TextBlock Name="Seal" Text="✦" FontSize="19" Foreground="#FFFCDE" Background="#C75C47" Padding="5,4,5,8" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,0,12,0" Visibility="Collapsed" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Row="1" Margin="14,10,12,14">
+                    <TextBlock Text="{Binding Title}" FontFamily="{StaticResource TideJapanese}" FontWeight="SemiBold" Foreground="#FFF3E0" FontSize="20" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" />
+                    <TextBlock Text="{Binding VoiceLabel}" FontFamily="{StaticResource TideFace}" Foreground="#C2D0DE" FontSize="14" Margin="0,5,0,9" TextTrimming="CharacterEllipsis" ToolTip="{Binding VoiceLabel}" />
+                    <DockPanel><Border Background="#344458" Padding="7,2" CornerRadius="3"><TextBlock Text="{Binding Role}" FontSize="13" Foreground="#F1D39D" /></Border>
+                        <TextBlock Text="{Binding Traits}" Margin="8,0,0,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="13" Foreground="#A9BACB" /></DockPanel>
+                </StackPanel>
+            </Grid>
+        </Button>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Selected}" Value="True"><Setter TargetName="Seal" Property="Visibility" Value="Visible" /></DataTrigger>
+            <DataTrigger Binding="{Binding Art}" Value="{x:Null}"><Setter TargetName="Fallback" Property="Visibility" Value="Visible" /></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>
