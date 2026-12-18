@@ -15,7 +15,14 @@
 
 </details>
 
-两张预览均由 Playnite 控件渲染，使用虚构作品和示例插画。安装主题不会向你的游戏库添加这些作品。
+<details>
+<summary>展开查看背景右上角的封面与轮播设置</summary>
+
+![详情页右上角面板：背景不透明度、主封面、侧栏封面和画廊轮播间隔](docs/screenshots/slideshow.png)
+
+</details>
+
+三张预览均由 Playnite 控件渲染，使用虚构作品和示例插画。安装主题不会向你的游戏库添加这些作品。
 
 ## 安装
 
@@ -23,18 +30,22 @@
 
 | 你想使用的功能 | 需要安装 |
 | --- | --- |
-| 详情与网格视图、等比封面、背景不透明度、临时调整主封面 | `Tsukishio-2.1.0.pthm` |
-| 记住封面大小、一键还原、按字母连续跳转 | 主题 + `TsukishioCast-1.1.1.pext` |
+| 详情与网格视图、等比封面、背景不透明度、临时调整主封面和侧栏封面 | `Tsukishio-2.3.0.pthm` |
+| 分别记住两种封面大小、一键还原、按字母连续跳转 | 主题 + `TsukishioCast-1.3.0.pext` |
 | 浏览「VNDB 详情」 | 主题 + [VNDB Nexus](https://github.com/darklinkpower/PlayniteExtensionsCollection#metadata) |
-| 角色图鉴、立绘、角色与声优的本地别名 | 主题 + Tsukishio Cast + VNDB Nexus |
+| 游戏画廊、背景轮播、角色图鉴、立绘、角色与声优的本地别名 | 主题 + Tsukishio Cast + VNDB Nexus |
 
 1. 启动目标 Playnite 的**桌面模式**，把下载的 `.pthm` 和按需选择的 `.pext` 逐个拖进主窗口，按提示安装并重启。**不要解压安装包**，也不要把 GitHub 自动生成的 `Source code` 压缩包当成安装包。
 2. 在 **主菜单 → 设置 → 外观 → 常规 → 主题** 中选择 **月汐 · Tsukishio**，保存并按提示重启。需要快捷键时，确认「月汐 · 角色图鉴 / Tsukishio Cast」已启用。
 3. 需要 VNDB 功能时，在 **附加组件** 中搜索并安装 **VNDB Nexus**，启用其作品详情控件。给游戏关联正确的 VNDB 作品链接，再用 Nexus 获取或刷新资料。
 
-便携版安装步骤相同。若同时使用多份 Playnite，请把安装包拖到你要更新的那一份。已经安装主题 2.1.0、只想获得连按跳转功能的用户，更新 Cast 到 1.1.1 即可。
+便携版安装步骤相同。若同时使用多份 Playnite，请把安装包拖到你要更新的那一份。从旧版升级时，请同时更新主题和 Cast，才能使用背景轮播。原有的封面大小、立绘和姓名偏好会保留。
 
 ## 浏览游戏库
+
+### 从大图进入阅读模式
+
+在详情页点击「作品概览」「VNDB 详情」或「角色图鉴」，大背景会收起，所选内容直接显示在顶部。点「↑ 返回封面」或换一款游戏即可恢复大图。没有 VNDB Nexus 也可以使用「作品概览」。
 
 ### 调整封面与背景
 
@@ -42,7 +53,17 @@
 
 - **封面大小**：50%～160%，每档 5%。100% 指主题根据窗口算出的默认尺寸，不是图片原始像素。125% 会把宽和高各放大 25%，不改变比例。安装 Cast 后，所有游戏共用此设置，重启后保留。
 - **背景不透明度**：0%～100%，默认 100%。拖动仅临时生效，和封面大小的保存方式不同。
-- **侧栏缩略图**：横版、方形和竖版封面均等比居中，不跟随主封面缩放。完成状态、游玩时间和安装大小取自 Playnite，受游戏资料和字段可见性设置影响。
+- **侧栏封面**：在同一个面板拖动「侧栏封面」，无需移到游戏列表。50%～160%，每档 5%，100% 对应 58 × 70 的布局框。Cast 会分别记住侧栏和主封面的大小。
+- **网格封面**：横版、方形和竖版均等比居中，选中框和悬停层贴合实际封面。图片之外不填底色；缺少封面时仍可显示作品名。
+- 完成状态、游玩时间和安装大小取自 Playnite，受游戏资料和字段可见性设置影响。
+
+### 让画廊截图在背景上轮播
+
+在详情视图中，将鼠标移到大图右上角，在「背景轮播」一行勾选「启用」。拖动滑块选择每张图的显示时间（3～60 秒，默认 10 秒）。轮播默认关闭。开关和间隔由 Cast 自动保存，所有游戏共用。
+
+- 从当前作品的第一张可用截图开始，按画廊顺序循环。图片等比完整显示，沿用背景不透明度和「纯图」。取消勾选即恢复原背景，不修改游戏库中的图片。
+- 轮播只读 VNDB Nexus 的本地大图缓存，并遵循其截图分级设置，不会把缩略图放大。没有可用截图时保留原背景，只有一张时静态显示。若预期有图，请用 Nexus 刷新该作的资料，再切回该作。
+- 角色立绘优先显示；退出立绘、从阅读模式回到封面或恢复最小化的窗口后，轮播会重新开始。
 
 ### 按字母连续选游戏
 
@@ -62,6 +83,7 @@
 
 「VNDB 详情」由 Nexus 提供；「角色图鉴」由 Cast 读取 Nexus 已加载的资料生成。月汐不实时抓取 VNDB 网页，也不单独保存网页副本。数据获取、刷新和图片缓存由 Nexus 管理。
 
+- **游戏画廊**：有截图时从月汐的「游戏画廊」打开。滚轮向上看上一张、向下看下一张，也可用 ← / →。点击弹窗外的暗色区域、按 Esc 或点右上角关闭。若 Nexus 版本不兼容，可能回退到它原来的窗口。
 - **角色图鉴**：详情页和网格侧栏都可使用，每页最多六人。默认隐藏带剧透标记的内容；没有标记的剧透仍可能出现。
 - **姓名偏好**：默认选择「日文原名」，优先显示角色和声优的原文名。可切换中文名、罗马音或英文名。中文和英文主要依赖本地别名，罗马音取自 VNDB 常用名，并非自动翻译或转写。缺少译名时可选中角色，点击「编辑本地名称」。
 - **角色立绘**：在详情页勾选「角色立绘」，点击头像切换人物。无自定义图片时会尝试使用 Nexus 已缓存、标为 Safe / Tame 的角色图，可能只有头像。安装包不含游戏立绘。
@@ -74,7 +96,7 @@
 ```text
 ExtensionsData\9c712633-8cfd-4a26-9aed-2b50c1fbc117\
 ├── Portraits\       自定义立绘，可自行创建目录
-├── display.txt      姓名模式、立绘开关、封面大小
+├── display.txt      姓名模式、立绘开关、两种封面大小、轮播开关及间隔
 └── names.tsv        角色与声优的本地别名
 ```
 
@@ -89,6 +111,8 @@ ExtensionsData\9c712633-8cfd-4a26-9aed-2b50c1fbc117\
 **怎样修改背景的默认不透明度？** 如果你从源码打包，可在 [theme/Constants.xaml](theme/Constants.xaml) 中将 `TideArtOpacity` 的值从 `1.00` 改成所需比例（例如 `0.85` 代表 85%），再按下方步骤仅打包主题。
 
 **没有封面滑块？** 检查当前游戏是否有封面、Playnite 是否允许显示封面，并退出「纯图」。详情区域过窄时主题会隐藏大封面，试试扩大窗口或缩窄侧栏。
+
+**任务栏还是旧图标？** 月汐会为运行中的桌面主窗口提供与左上角同色的图标，不修改程序或 Windows 固定快捷方式。若固定项仍是原图标，可将快捷方式的图标指向 [applogo.ico](theme/Images/applogo.ico)。
 
 **如何恢复默认外观？** 在外观设置中切回默认桌面主题，按需停用 Cast 并重启。若无法正常启动，可运行 Playnite 安装目录下的 `Safe Mode.bat`，用[安全模式](https://api.playnite.link/docs/manual/gettingStarted/helpAndTroubleshooting/faq.html#what-is-safe-mode)打开。
 
@@ -113,4 +137,4 @@ $dist = New-Item -ItemType Directory -Path (Join-Path $root 'dist') -Force
 
 提交 Issue 时，请附 Playnite、主题和扩展版本，说明分辨率、Windows 缩放比例、视图、分组方式及复现步骤。截图请先遮盖个人路径和不想公开的游戏信息。
 
-主题部分文件基于 [Playnite 默认桌面主题](https://github.com/JosefNemec/Playnite)，保留了[上游 MIT 许可与署名](theme/LICENSE.txt)。感谢 darklinkpower 的 [VNDB Nexus](https://github.com/darklinkpower/PlayniteExtensionsCollection#metadata) 提供作品资料，以及 [Stardust](https://github.com/darklinkpower/Stardust) 带来的设计启发。VNDB Nexus 是独立的第三方扩展，不包含在月汐安装包中。
+主题部分文件及重新配色的菜单和窗口图标基于 [Playnite 默认桌面主题](https://github.com/JosefNemec/Playnite)，保留了[上游 MIT 许可与署名](theme/LICENSE.txt)。感谢 darklinkpower 的 [VNDB Nexus](https://github.com/darklinkpower/PlayniteExtensionsCollection#metadata) 提供作品资料，以及 [Stardust](https://github.com/darklinkpower/Stardust) 带来的设计启发。VNDB Nexus 是独立的第三方扩展，不包含在月汐安装包中。

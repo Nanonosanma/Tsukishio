@@ -9,7 +9,9 @@
                 <ControlTemplate TargetType="{x:Type GameListItem}">
                     <Border Name="PART_PanelHost" Background="Transparent" Padding="13,8,12,8" Cursor="Hand" ToolTip="{Binding DisplayName}">
                         <DockPanel>
-                            <Grid Width="58" Height="70" Margin="0,0,13,0">
+                            <Grid Name="SidebarCover" Margin="0,0,13,0"
+                                  Width="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource MathConverter}, ConverterParameter='58*x', FallbackValue=58}"
+                                  Height="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource MathConverter}, ConverterParameter='70*x', FallbackValue=70}">
                                 <Image Name="PART_ImageCover" RenderOptions.BitmapScalingMode="Fant" Stretch="Uniform"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Grid>

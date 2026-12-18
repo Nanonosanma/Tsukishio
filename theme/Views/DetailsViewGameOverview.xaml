@@ -13,8 +13,12 @@
                                 <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                                 <Grid Name="Art" Margin="0,0,17,0" IsHitTestVisible="False" VerticalAlignment="Center"
                                       Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter='x*0.5625'}">
-                                    <FadeImage x:Name="PART_ImageBackground" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                               Opacity="{Binding ElementName=ArtOpacity, Path=Value, Mode=OneWay}" />
+                                    <Grid Name="OriginalArt">
+                                        <FadeImage x:Name="PART_ImageBackground" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                   Opacity="{Binding ElementName=ArtOpacity, Path=Value, Mode=OneWay}" />
+                                    </Grid>
+                                    <ContentPresenter Name="SlideLayer" Content="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Slides}"
+                                                      Opacity="{Binding ElementName=ArtOpacity, Path=Value, Mode=OneWay}" />
                                     <!-- Local contrast only: leave the focal area and the subtitle strip unobstructed. -->
                                     <Border Name="Ink" HorizontalAlignment="Left" Width="{Binding ActualWidth, ElementName=Art, Converter={StaticResource MathConverter}, ConverterParameter='x*0.463'}">
                                         <Border.Background>
@@ -157,7 +161,7 @@
                                         </WrapPanel>
                                     </StackPanel>
                                 </Grid>
-                                <Grid Name="ArtHotspot" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,17,0" Height="122"
+                                <Grid Name="ArtHotspot" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,17,0"
                                       Width="{Binding ActualWidth, ElementName=Hero, Converter={StaticResource MathConverter}, ConverterParameter='Min(468, Max(0, x-17))'}">
                                     <Border HorizontalAlignment="Right" Width="195" Height="80" VerticalAlignment="Top" Background="Transparent" />
                                     <Border Name="ArtControls" Opacity="0" IsHitTestVisible="False" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12,18,18,0"
@@ -199,6 +203,45 @@
                                                                 Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Options.ResetCover}" ToolTip="将封面大小还原为 100%" />
                                                     </StackPanel>
                                                 </StackPanel>
+                                                <StackPanel Name="SidebarRow" Orientation="Horizontal" Margin="0,12,0,0">
+                                                    <TextBlock Width="86" Text="侧栏封面" VerticalAlignment="Center" FontSize="14" FontFamily="{DynamicResource TideFace}" Foreground="#F0F4FD" />
+                                                    <Slider Name="SidebarScale" Width="{Binding ElementName=ArtOpacity, Path=Width}" Height="20" VerticalAlignment="Center" Margin="14,0,7,0" Cursor="Hand"
+                                                            AutomationProperties.Name="侧栏封面大小" Minimum="0.5" Maximum="1.6" SmallChange="0.05" LargeChange="0.1"
+                                                            IsMoveToPointEnabled="True" TickFrequency="0.05" IsSnapToTickEnabled="True" ToolTip="50% – 160% · 安装月汐扩展后自动记住大小"
+                                                            Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Tag, Mode=TwoWay, FallbackValue=1}">
+                                                        <Slider.Resources>
+                                                            <SolidColorBrush x:Key="NormalBrush" Color="#F2D19A" />
+                                                            <SolidColorBrush x:Key="GlyphBrush" Color="#FFE7B6" />
+                                                        </Slider.Resources>
+                                                    </Slider>
+                                                    <TextBlock Name="SidebarPercent" Width="46" TextAlignment="Right" Foreground="{DynamicResource TideMint}" FontFamily="Segoe UI" FontSize="15"
+                                                               VerticalAlignment="Center" Text="{Binding ElementName=SidebarScale, Path=Value, StringFormat={}{0:0%}}" />
+                                                    <StackPanel Name="SidebarResetZone" Orientation="Horizontal">
+                                                        <Border Width="1" Height="17" Margin="13,0" Background="#60829BB4" />
+                                                        <Button Name="ResetSidebar" Content="还原" Padding="0,1" Width="54" Style="{DynamicResource TideFlat}"
+                                                                Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Options.ResetSidebar}" ToolTip="将侧栏封面大小还原为 100%" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                                <StackPanel Name="SlideRow" Visibility="Collapsed" Orientation="Horizontal" Margin="0,12,0,0">
+                                                    <TextBlock Width="86" Text="背景轮播" VerticalAlignment="Center" FontSize="14" FontFamily="{DynamicResource TideFace}" Foreground="#F0F4FD" />
+                                                    <Slider Name="SlideSeconds" Width="{Binding ElementName=ArtOpacity, Path=Width}" Height="20" VerticalAlignment="Center" Margin="14,0,7,0" Cursor="Hand"
+                                                            AutomationProperties.Name="背景轮播间隔（秒）" Minimum="3" Maximum="60" SmallChange="1" LargeChange="5"
+                                                            IsMoveToPointEnabled="True" TickFrequency="1" IsSnapToTickEnabled="True" ToolTip="每张显示 3 – 60 秒 · 所有游戏共用"
+                                                            Value="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Options.SlideSeconds, Mode=TwoWay, Delay=200, FallbackValue=10}">
+                                                        <Slider.Resources>
+                                                            <SolidColorBrush x:Key="NormalBrush" Color="#F2D19A" />
+                                                            <SolidColorBrush x:Key="GlyphBrush" Color="#FFE7B6" />
+                                                        </Slider.Resources>
+                                                    </Slider>
+                                                    <TextBlock Name="SecondsLabel" Width="46" TextAlignment="Right" Foreground="{DynamicResource TideMint}" FontFamily="Segoe UI" FontSize="15"
+                                                               VerticalAlignment="Center" Text="{Binding ElementName=SlideSeconds, Path=Value, StringFormat='{}{0:0} 秒'}" />
+                                                    <Border Width="1" Height="17" Margin="13,0" Background="#60829BB4" />
+                                                    <CheckBox Name="SlideSwitch" Content="启用" VerticalAlignment="Center" Cursor="Hand" AutomationProperties.Name="启用画廊背景轮播"
+                                                              IsChecked="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Options.Slideshow, Mode=TwoWay, FallbackValue=False}"
+                                                              ToolTip="按顺序播放 VNDB Nexus 缓存的画廊大图，遵循截图分级。关闭即可恢复原背景。" />
+                                                </StackPanel>
+                                                <TextBlock Name="SlideHint" Margin="0,9,0,0" Foreground="#B2C5DA" FontSize="13" Visibility="Collapsed"
+                                                           Text="暂无符合分级的画廊大图，保留原背景。" />
                                             </StackPanel>
                                         </Viewbox>
                                     </Border>
@@ -210,12 +253,12 @@
                                     <Image Source="{Binding ElementName=PART_ImageCover, Path=Source}" Stretch="Uniform" MaxWidth="55" Height="74" Margin="0,0,20,0" />
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Game.DisplayName}" FontFamily="{DynamicResource TideSerif}" FontSize="26" Foreground="#FFFFEC" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="VNDB    /    角 色 图 鉴" Margin="0,5,0,0" FontSize="13" Foreground="{DynamicResource TideGold}" />
+                                        <TextBlock Name="ReadingTitle" Text="VNDB    /    角 色 图 鉴" Margin="0,5,0,0" FontSize="13" Foreground="{DynamicResource TideGold}" />
                                     </StackPanel>
                                 </DockPanel>
                             </Border>
                             <StackPanel Name="Body" Margin="38,0,38,40">
-                                <Border Name="Switcher" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="0,0,0,1" Visibility="{Binding ElementName=NexusTab, Path=Visibility}">
+                                <Border Name="Switcher" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="0,0,0,1">
                                     <DockPanel LastChildFill="True">
                                         <WrapPanel Name="DisplayTools" DockPanel.Dock="Right" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,9,0,8"
                                                    DataContext="{Binding ElementName=TsukishioCast_Shelf, Path=Content}" Visibility="{Binding ShowPeople, FallbackValue=Collapsed}">
@@ -224,14 +267,19 @@
                                                       ToolTip="角色与声优共用。日文优先取作品原文，罗马音使用 VNDB 常用名。没有所选译名时显示原文或 VNDB 常用名；可在角色图鉴补录。" />
                                         </WrapPanel>
                                         <WrapPanel Name="TabRow">
-                                            <RadioButton Name="SummaryTab" Content="作品概览" Style="{DynamicResource TideTab}" IsChecked="True" />
+                                            <RadioButton Name="SummaryTab" Content="作品概览" Style="{DynamicResource TideTab}"
+                                                         Command="{x:Static ScrollBar.ScrollToTopCommand}" CommandTarget="{Binding ElementName=PART_ScrollViewHost}" />
                                             <RadioButton Name="NexusTab" Content="VNDB 详情" Style="{DynamicResource TideTab}"
+                                                         Command="{x:Static ScrollBar.ScrollToTopCommand}" CommandTarget="{Binding ElementName=PART_ScrollViewHost}"
                                                          Visibility="{PluginSettings Plugin=VNDBNexus, Path=IsControlVisible, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                             <RadioButton Name="AtlasTab" Content="角色图鉴" Style="{DynamicResource TideTab}"
-                                                         Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.ToTop}" CommandParameter="{Binding ElementName=PART_ScrollViewHost}"
+                                                         Command="{x:Static ScrollBar.ScrollToTopCommand}" CommandTarget="{Binding ElementName=PART_ScrollViewHost}"
                                                          Visibility="{Binding ElementName=TsukishioCast_Shelf, Path=Content.HasCast, FallbackValue=Collapsed}" />
+                                            <RadioButton Name="HomeTab" Content="↑ 返回封面" Style="{DynamicResource TideTab}" Foreground="{DynamicResource TideGold}"
+                                                         IsChecked="{Binding Game, Mode=OneWay, Converter={StaticResource NullToBoolConverter}, FallbackValue=True}"
+                                                         Command="{x:Static ScrollBar.ScrollToTopCommand}" CommandTarget="{Binding ElementName=PART_ScrollViewHost}" />
                                             <Button Name="GalleryButton" Style="{DynamicResource TideFlat}" FontWeight="SemiBold" FontSize="16" Content="游戏画廊  ↗" VerticalAlignment="Center" Padding="3,11"
-                                                    Visibility="{Binding ElementName=TsukishioCast_Shelf, Path=Content.HasGallery, FallbackValue=Collapsed}" Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Gallery}" />
+                                                    Visibility="{Binding ElementName=TsukishioCast_Shelf, Path=Content.HasGallery, FallbackValue=Collapsed}" Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Gallery}" CommandParameter="{Binding RelativeSource={RelativeSource Self}}" />
                                         </WrapPanel>
                                     </DockPanel>
                                 </Border>
@@ -371,7 +419,7 @@
                                             <TextBlock Text="{Binding CountLabel}" FontSize="19" FontWeight="SemiBold" FontFamily="{DynamicResource TideJapanese}" Foreground="{DynamicResource TideGold}" Margin="0,0,26,0" VerticalAlignment="Center" />
                                             <CheckBox Name="FilterSpoilers" IsChecked="{Binding HideSpoilers, Mode=TwoWay}" Content="隐藏剧透" Margin="0,0,23,0" VerticalAlignment="Center" Cursor="Hand" />
                                             <Button Name="Rename" Content="编辑本地名称" Style="{DynamicResource TideFlat}" Command="{Binding Edit}" ToolTip="分别为当前角色和声优保存日文、中文、罗马音、英文别名" />
-                                            <Button Name="DisplayInStage" Content="在立绘中展示  ↗" Style="{DynamicResource TideFlat}" Command="{Binding OnStage}" CommandParameter="{Binding ElementName=SummaryTab}" Foreground="{DynamicResource TideGold}" />
+                                            <Button Name="DisplayInStage" Content="在立绘中展示  ↗" Style="{DynamicResource TideFlat}" Command="{Binding OnStage}" CommandParameter="{Binding ElementName=HomeTab}" Foreground="{DynamicResource TideGold}" />
                                         </WrapPanel>
                                         <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Name="FilterNotice" Visibility="Collapsed" Margin="0,35,0,50" TextWrapping="Wrap" Text="这部作品的角色均标注了剧透。取消勾选「隐藏剧透」后可查看。" Foreground="{DynamicResource TideMuted}" FontSize="16" />
                                         <StackPanel Name="Cards" Grid.Row="1">
@@ -482,7 +530,25 @@
                             </MultiTrigger.Conditions>
                             <Setter TargetName="Summary" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="VNDBNexus_VndbVisualNovelViewControl" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Hero" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="AtlasHeader" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="ReadingTitle" Property="Text" Value="VNDB    /    作 品 详 情" />
+                            <Setter TargetName="ShowStage" Property="Visibility" Value="Collapsed" />
                         </MultiTrigger>
+                        <Trigger SourceName="NexusTab" Property="Visibility" Value="Collapsed">
+                            <Setter TargetName="AtlasTab" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="GalleryButton" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="DisplayTools" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger SourceName="HomeTab" Property="IsChecked" Value="True">
+                            <Setter TargetName="HomeTab" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger SourceName="SummaryTab" Property="IsChecked" Value="True">
+                            <Setter TargetName="Hero" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="AtlasHeader" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="ReadingTitle" Property="Text" Value="作 品 概 览" />
+                            <Setter TargetName="ShowStage" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
                         <Trigger SourceName="PART_ElemDescription" Property="Visibility" Value="Collapsed">
                             <Setter TargetName="PART_ElemNotes" Property="Margin" Value="0" />
                         </Trigger>
@@ -490,6 +556,20 @@
                         <Trigger SourceName="PART_ImageCover" Property="Visibility" Value="Collapsed"><Setter TargetName="Jacket" Property="Visibility" Value="Collapsed" /></Trigger>
                         <DataTrigger Binding="{Binding ElementName=PART_ImageBackground, Path=Source, Converter={StaticResource NullToBoolConverter}}" Value="True"><Setter TargetName="Coast" Property="Visibility" Value="Collapsed" /></DataTrigger>
                         <Trigger SourceName="PART_ImageBackground" Property="Visibility" Value="Collapsed"><Setter TargetName="Coast" Property="Visibility" Value="Visible" /></Trigger>
+                        <DataTrigger Binding="{Binding ElementName=SlideLayer, Path=Content, Converter={StaticResource NullToBoolConverter}}" Value="True">
+                            <Setter TargetName="SlideRow" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <Trigger SourceName="SlideSwitch" Property="IsChecked" Value="True">
+                            <Setter TargetName="SlideHint" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger SourceName="VNDBNexus_VndbVisualNovelViewControl" Property="Content" Value="{x:Null}">
+                            <Setter TargetName="SlideHint" Property="Text" Value="请先安装 VNDB Nexus 并启用作品详情控件。" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding ElementName=SlideLayer, Path=Content.Front.Source, Converter={StaticResource NullToBoolConverter}}" Value="True">
+                            <Setter TargetName="Coast" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="OriginalArt" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="SlideHint" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                         <DataTrigger Binding="{Binding ActualWidth, ElementName=PART_ScrollViewHost, Converter={StaticResource MathConverter}, ConverterParameter='x &lt; 1080'}" Value="True">
                             <Setter TargetName="Bookmark" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="QuickFacts" Property="Visibility" Value="Collapsed" />
@@ -507,6 +587,7 @@
                             <Setter TargetName="Coast" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="Art" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="Scene" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SlideHint" Property="Text" Value="立绘展示期间暂停轮播。" />
                         </MultiTrigger>
                         <Trigger SourceName="Portrait" Property="Source" Value="{x:Null}"><Setter TargetName="MissingPortrait" Property="Visibility" Value="Visible" /></Trigger>
                         <MultiDataTrigger>
@@ -517,18 +598,20 @@
                             <Setter TargetName="Identity" Property="Grid.Row" Value="1" />
                         </MultiDataTrigger>
                         <Trigger SourceName="Coast" Property="Visibility" Value="Visible">
-                            <Setter TargetName="Art" Property="Visibility" Value="Collapsed" />
+                            <!-- Keep the slide host active even for a game without its own wallpaper. -->
+                            <Setter TargetName="Art" Property="Height" Value="0" />
                             <Setter TargetName="ArtRow" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="CoverRow" Property="Margin" Value="0" />
                         </Trigger>
                         <Trigger SourceName="ResetCover" Property="Command" Value="{x:Null}"><Setter TargetName="ResetZone" Property="Visibility" Value="Collapsed" /></Trigger>
                         <Trigger SourceName="Jacket" Property="Visibility" Value="Collapsed"><Setter TargetName="CoverRow" Property="Visibility" Value="Collapsed" /></Trigger>
+                        <Trigger SourceName="ResetSidebar" Property="Command" Value="{x:Null}"><Setter TargetName="SidebarResetZone" Property="Visibility" Value="Collapsed" /></Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition SourceName="Coast" Property="Visibility" Value="Visible" />
                                 <Condition SourceName="Jacket" Property="Visibility" Value="Collapsed" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="ArtHotspot" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="SidebarRow" Property="Margin" Value="0" />
                         </MultiTrigger>
                         <Trigger SourceName="ArtHotspot" Property="IsMouseOver" Value="True">
                             <Setter TargetName="ArtHotspot" Property="Background" Value="Transparent" />

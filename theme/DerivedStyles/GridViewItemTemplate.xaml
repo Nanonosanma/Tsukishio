@@ -7,35 +7,38 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type GameListItem}">
-                    <Border BorderThickness="{Settings GridItemMargin}" BorderBrush="{DynamicResource GridItemBackgroundBrush}">
+                    <Border BorderThickness="{Settings GridItemMargin}" BorderBrush="Transparent">
                         <StackPanel Name="PART_PanelHost" Background="Transparent">
-                            <Grid Width="{Settings GridItemWidth}" Height="{Settings GridItemHeight}" ClipToBounds="True">
-                                <Image Name="PART_ImageCover" RenderOptions.BitmapScalingMode="Fant" Stretch="Uniform" />
+                            <Grid Width="{Settings GridItemWidth}" Height="{Settings GridItemHeight}" Name="GridSlot" ClipToBounds="False">
+                                <Image Name="PART_ImageCover" RenderOptions.BitmapScalingMode="Fant" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 <Border x:Name="Missing" Visibility="Collapsed" Background="{DynamicResource TideCoast}">
                                     <Border Background="#A60B162E" Padding="8">
                                         <TextBlock Text="{Binding DisplayName}" TextWrapping="Wrap" FontFamily="{DynamicResource TideFace}" Foreground="White" TextTrimming="CharacterEllipsis" FontSize="16" TextAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
                                 </Border>
-                                <Border Name="Shade" Background="#72071020" Visibility="Collapsed" />
-                                <Border Name="Hover" Visibility="Collapsed">
-                                    <Border.Background>
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                            <GradientStop Color="#00071324" Offset="0.16" /><GradientStop Color="#E0091224" Offset="0.76" />
-                                        </LinearGradientBrush>
-                                    </Border.Background>
-                                    <StackPanel VerticalAlignment="Bottom" Margin="5,0,5,12">
-                                        <TextBlock Text="{Binding DisplayName}" TextAlignment="Center" FontFamily="{DynamicResource TideFace}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="44" Margin="2,0,2,9" Foreground="White" />
-                                        <Viewbox MaxHeight="38" StretchDirection="DownOnly">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Button Name="PART_ButtonPlay" FontSize="17" FontFamily="{DynamicResource FontIcoFont}" Content="&#xec74;" Width="54" Height="37" Margin="0,0,8,0" Cursor="Hand" />
-                                                <Button Name="PART_ButtonInfo" FontSize="17" FontFamily="{DynamicResource FontIcoFont}" Content="&#xef4f;" Width="54" Height="37" ToolTip="{DynamicResource LOCGameDetails}" Cursor="Hand" />
-                                            </StackPanel>
-                                        </Viewbox>
-                                    </StackPanel>
-                                </Border>
-                                <Border Name="FavoriteMark" Visibility="Collapsed" Background="#CA10172A" CornerRadius="12" Width="25" Height="25" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="7">
-                                    <Path Stretch="Uniform" Fill="#FFB4B9" Width="13" Height="13" Data="{DynamicResource TideHeart}" />
-                                </Border>
+                                <Grid Name="CoverFace" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Width="{Binding ElementName=PART_ImageCover, Path=ActualWidth}" Height="{Binding ElementName=PART_ImageCover, Path=ActualHeight}">
+                                    <Border Name="Hover" Visibility="Collapsed">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#00071324" Offset="0.16" /><GradientStop Color="#E0091224" Offset="0.76" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <StackPanel Name="Actions" VerticalAlignment="Bottom" Margin="5,0,5,12">
+                                            <TextBlock Name="HoverTitle" Text="{Binding DisplayName}" TextAlignment="Center" FontFamily="{DynamicResource TideFace}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="44" Margin="2,0,2,9" Foreground="White" />
+                                            <Viewbox MaxHeight="38" StretchDirection="DownOnly">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button Name="PART_ButtonPlay" FontSize="17" FontFamily="{DynamicResource FontIcoFont}" Content="&#xec74;" Width="54" Height="37" Margin="0,0,8,0" Cursor="Hand" />
+                                                    <Button Name="PART_ButtonInfo" FontSize="17" FontFamily="{DynamicResource FontIcoFont}" Content="&#xef4f;" Width="54" Height="37" ToolTip="{DynamicResource LOCGameDetails}" Cursor="Hand" />
+                                                </StackPanel>
+                                            </Viewbox>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Name="FavoriteMark" Visibility="Collapsed" Background="#CA10172A" CornerRadius="12" Width="25" Height="25" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="7">
+                                        <Path Stretch="Uniform" Fill="#FFB4B9" Width="13" Height="13" Data="{DynamicResource TideHeart}" />
+                                    </Border>
+                                    <Border Name="Frame" BorderThickness="2" Margin="-3" CornerRadius="4" IsHitTestVisible="False" />
+                                </Grid>
                             </Grid>
                             <TextBlock Width="{Settings GridItemWidth}" Text="{Binding DisplayName}" Visibility="{Settings ShowNamesUnderCovers}" FontFamily="{DynamicResource TideFace}" FontSize="15" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextBrush}" Padding="5,8" />
                         </StackPanel>
@@ -48,7 +51,7 @@
                                 <Condition Binding="{Binding IsInstalled}" Value="False" />
                                 <Condition Binding="{Settings DarkenUninstalledGamesGrid}" Value="True" />
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Visibility" Value="Visible" TargetName="Shade" />
+                            <Setter Property="Opacity" Value="0.55" TargetName="PART_ImageCover" />
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -57,7 +60,22 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Visibility" Value="Visible" TargetName="Missing" />
                         </MultiDataTrigger>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Visibility" Value="Visible" /></Trigger>
+                        <Trigger SourceName="PART_ImageCover" Property="Source" Value="{x:Null}">
+                            <Setter TargetName="CoverFace" Property="Width" Value="{Binding ElementName=GridSlot, Path=Width}" />
+                            <Setter TargetName="CoverFace" Property="Height" Value="{Binding ElementName=GridSlot, Path=Height}" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding ActualHeight, ElementName=CoverFace, Converter={StaticResource MathConverter}, ConverterParameter='x &lt; 105'}" Value="True">
+                            <Setter TargetName="HoverTitle" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Actions" Property="Margin" Value="3,0,3,3" />
+                        </DataTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Frame" Property="BorderBrush" Value="#98BDDF" />
+                            <Setter TargetName="Hover" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                            <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource TideMint}" />
+                            <Setter TargetName="Frame" Property="BorderThickness" Value="3" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

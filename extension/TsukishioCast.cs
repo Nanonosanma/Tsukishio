@@ -17,7 +17,7 @@ using Playnite.SDK.Controls;
 using Playnite.SDK.Models;
 using Playnite.SDK.Plugins;
 
-[assembly: System.Reflection.AssemblyVersion("1.1.1.0")]
+[assembly: System.Reflection.AssemblyVersion("1.3.0.0")]
 namespace TsukishioCast
 {
     public sealed class CastPlugin : GenericPlugin
@@ -40,12 +40,12 @@ namespace TsukishioCast
         {
             if (a.Mode != ApplicationMode.Desktop)
                 return null;
-            if (a.Name == "Navigator")
-                return new Navigator();
-            if (a.Name != "Shelf")
+            if (a.Name != "Shelf" && a.Name != "Navigator")
                 return null;
             if (options == null)
                 options = new Choices(GetPluginUserDataPath(), PlayniteApi.Paths.ExtensionsDataPath);
+            if (a.Name == "Navigator")
+                return new Navigator(options);
             return new Shelf(options);
         }
     }
@@ -99,11 +99,16 @@ namespace TsukishioCast
         private int language;
         private bool stage;
         private int coverPercent = 100;
+        private int sidebarPercent = 100;
+        private bool slideshow;
+        private int slideSeconds = 10;
+        public ICommand ResetSidebar { get; private set; }
         public ICommand ResetCover { get; private set; }
         public Choices(string dir, string plugins)
         {
             Root = dir;
             ResetCover = new Click(p => CoverScale = 1);
+            ResetSidebar = new Click(p => SidebarScale = 1);
             Cache = Path.Combine(plugins, "39229206-1199-4fee-a014-e8478ea4cd77", "ImagesCache");
             string cfg = Path.Combine(Root, "display.txt");
             try
@@ -117,6 +122,11 @@ namespace TsukishioCast
                     stage = p.Length > 1 && p[1] == "1";
                     if (p.Length > 2 && int.TryParse(p[2], out n) && n >= 50 && n <= 160)
                         coverPercent = n;
+                    if (p.Length > 3 && int.TryParse(p[3], out n) && n >= 50 && n <= 160)
+                        sidebarPercent = n;
+                    slideshow = p.Length > 4 && p[4] == "1";
+                    if (p.Length > 5 && int.TryParse(p[5], out n) && n >= 3 && n <= 60)
+                        slideSeconds = n;
                 }
 
                 var file = Path.Combine(Root, "names.tsv");
@@ -226,11 +236,51 @@ namespace TsukishioCast
             }
         }
 
+        public double SidebarScale
+        {
+            get { return sidebarPercent / 100d; }
+            set
+            {
+                int percent = (int)Math.Round(value * 100);
+                if (percent < 50 || percent > 160 || percent == sidebarPercent)
+                    return;
+                sidebarPercent = percent;
+                Save();
+                Notify("SidebarScale");
+            }
+        }
+
+        public bool Slideshow
+        {
+            get { return slideshow; }
+            set
+            {
+                if (slideshow == value)
+                    return;
+                slideshow = value;
+                Save();
+                Notify("Slideshow");
+            }
+        }
+
+        public int SlideSeconds
+        {
+            get { return slideSeconds; }
+            set
+            {
+                if (value < 3 || value > 60 || slideSeconds == value)
+                    return;
+                slideSeconds = value;
+                Save();
+                Notify("SlideSeconds");
+            }
+        }
+
         private void Save()
         {
             try
             {
-                File.WriteAllText(Path.Combine(Root, "display.txt"), language + ":" + (stage ? "1" : "0") + ":" + coverPercent);
+                File.WriteAllText(Path.Combine(Root, "display.txt"), language + ":" + (stage ? "1" : "0") + ":" + coverPercent + ":" + sidebarPercent + ":" + (slideshow ? "1" : "0") + ":" + slideSeconds);
             }
             catch (IOException)
             {
@@ -697,6 +747,321 @@ namespace TsukishioCast
         }
     }
 
+    // Keep Nexus in charge of screenshot selection, image conversion and caching.
+    // Only the dialog frame and its input gestures belong to the theme.
+    internal sealed class GalleryWindow : Window
+    {
+        private readonly ICommand back, next;
+        private int wheelDelta;
+        private readonly Border frame;
+        private readonly Thickness inset;
+
+        public static bool TryOpen(object nexus, Window owner)
+        {
+            if (owner == null || !owner.IsVisible || nexus == null)
+                return false;
+            GalleryWindow window;
+            try
+            {
+                var vn = Source.Read(nexus, "ActiveVisualNovel");
+                var images = Source.Read(vn, "Screenshots");
+                var type = nexus.GetType();
+                var viewType = type.Assembly.GetType("VNDBNexus.Screenshots.ScreenshotsView");
+                var modelType = type.Assembly.GetType("VNDBNexus.Screenshots.ScreenshotsViewModel");
+                var field = type.GetField("_imageUriToBitmapImageConverter", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                if (images == null || viewType == null || modelType == null || field == null)
+                    return false;
+                var load = modelType.GetMethod("LoadImages");
+                var converter = field.GetValue(nexus);
+                if (load == null || converter == null)
+                    return false;
+                var model = Activator.CreateInstance(modelType);
+                load.Invoke(model, new[] { images });
+                var back = Source.Read(model, "BackCommand") as ICommand;
+                var next = Source.Read(model, "NextCommand") as ICommand;
+                var view = Activator.CreateInstance(viewType, new[] { converter }) as FrameworkElement;
+                if (view == null || back == null || next == null)
+                    return false;
+                window = new GalleryWindow(owner, view, model, Source.Text(vn, "Title"), back, next);
+            }
+            catch (Exception ex)
+            {
+                if (ex is OutOfMemoryException)
+                    throw;
+                // A different Nexus build may expose a different view API. Use its original dialog instead.
+                return false;
+            }
+            window.ShowDialog();
+            return true;
+        }
+
+        private GalleryWindow(Window owner, FrameworkElement view, object model, string title, ICommand previous, ICommand following)
+        {
+            back = previous;
+            next = following;
+            Owner = owner;
+            Title = "游戏画廊 · " + title;
+            WindowStyle = WindowStyle.None;
+            ResizeMode = ResizeMode.NoResize;
+            AllowsTransparency = true;
+            ShowInTaskbar = false;
+            WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            Width = owner.ActualWidth;
+            Height = owner.ActualHeight;
+            Background = Brushes.Transparent;
+            DataContext = model;
+
+            var shade = new Grid { Background = new SolidColorBrush(Color.FromArgb(178, 5, 12, 23)) };
+            Content = shade;
+            var x = Math.Max(18, Width * .07);
+            var y = Math.Max(16, Height * .065);
+            inset = new Thickness(x, y, x, y);
+            frame = new Border
+            {
+                Margin = inset, Background = new SolidColorBrush(Color.FromRgb(15, 26, 40)),
+                BorderBrush = new SolidColorBrush(Color.FromRgb(66, 89, 108)), BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(8), Padding = new Thickness(8)
+            };
+            shade.Children.Add(frame);
+            var layout = new DockPanel();
+            frame.Child = layout;
+            var header = new DockPanel { Margin = new Thickness(10, 0, 0, 7) };
+            DockPanel.SetDock(header, Dock.Top);
+            layout.Children.Add(header);
+            var close = new Button { Content = "✕", ToolTip = "关闭画廊  ·  Esc", Width = 40, Height = 34, Cursor = Cursors.Hand };
+            close.Click += delegate { Close(); };
+            DockPanel.SetDock(close, Dock.Right);
+            header.Children.Add(close);
+            var expand = new Button { Content = "⤢", ToolTip = "放大 / 还原", Width = 40, Height = 34, Margin = new Thickness(0, 0, 6, 0), Cursor = Cursors.Hand };
+            expand.Click += delegate { frame.Margin = frame.Margin == inset ? new Thickness(12) : inset; };
+            DockPanel.SetDock(expand, Dock.Right);
+            header.Children.Add(expand);
+            if (Width > 800)
+            {
+                var hint = new TextBlock { Text = "滚轮切图   ·   点击外侧关闭", Margin = new Thickness(12, 0, 18, 0), VerticalAlignment = VerticalAlignment.Center, FontSize = 14, Foreground = new SolidColorBrush(Color.FromRgb(167, 183, 200)) };
+                DockPanel.SetDock(hint, Dock.Right);
+                header.Children.Add(hint);
+            }
+            header.Children.Add(new TextBlock { Text = Title, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center, Foreground = new SolidColorBrush(Color.FromRgb(242, 209, 154)), FontSize = 17 });
+            layout.Children.Add(view);
+            shade.MouseLeftButtonDown += (sender, e) =>
+            {
+                if (e.OriginalSource != shade)
+                    return;
+                e.Handled = true;
+                Close();
+            };
+            PreviewMouseWheel += OnWheel;
+            PreviewKeyDown += (sender, e) =>
+            {
+                if (e.Key != Key.Escape && e.Key != Key.Left && e.Key != Key.Right)
+                    return;
+                e.Handled = true;
+                if (e.Key == Key.Escape)
+                    Close();
+                else
+                    Step(e.Key == Key.Right);
+            };
+        }
+
+        private void OnWheel(object sender, MouseWheelEventArgs e)
+        {
+            e.Handled = true;
+            if (Math.Sign(wheelDelta) != Math.Sign(e.Delta))
+                wheelDelta = 0;
+            wheelDelta += e.Delta;
+            while (Math.Abs(wheelDelta) >= Mouse.MouseWheelDeltaForOneLine)
+            {
+                Step(wheelDelta < 0);
+                wheelDelta -= Math.Sign(wheelDelta) * Mouse.MouseWheelDeltaForOneLine;
+            }
+        }
+
+        private void Step(bool forward)
+        {
+            var command = forward ? next : back;
+            if (command.CanExecute(null))
+                command.Execute(null);
+        }
+    }
+
+
+    // Only the details template hosts this element. Its visibility controls the timer;
+    // the hidden data shelf and the grid view must never start their own slideshow.
+    public sealed class GallerySlides : Grid
+    {
+        private readonly Choices options;
+        private readonly DispatcherTimer timer = new DispatcherTimer(DispatcherPriority.Background);
+        private readonly Image previous = new Image { Stretch = Stretch.Uniform };
+        private readonly List<string> paths = new List<string>();
+        private Window owner;
+        private object novel;
+        private string maxSexuality, maxViolence;
+        private int generation, index;
+        public Image Front { get; private set; }
+
+        internal GallerySlides(Choices choices)
+        {
+            options = choices;
+            Front = new Image { Stretch = Stretch.Uniform };
+            RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);
+            Children.Add(previous);
+            Children.Add(Front);
+            timer.Tick += delegate { Advance(); };
+            IsVisibleChanged += delegate { Restart(); };
+            Loaded += delegate
+            {
+                owner = Window.GetWindow(this);
+                if (owner != null)
+                    owner.StateChanged += WindowChanged;
+                options.PropertyChanged += SettingsChanged;
+                Restart();
+            };
+            Unloaded += delegate
+            {
+                options.PropertyChanged -= SettingsChanged;
+                if (owner != null)
+                    owner.StateChanged -= WindowChanged;
+                owner = null;
+                Stop();
+            };
+        }
+
+        private void WindowChanged(object sender, EventArgs e)
+        {
+            if (owner.WindowState == WindowState.Minimized || paths.Count == 0)
+                Restart();
+        }
+
+        private void SettingsChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "Slideshow")
+                Restart();
+            else if (e.PropertyName == "SlideSeconds" && timer.IsEnabled)
+                Schedule();
+        }
+
+        internal void SetGallery(object nexus, object vn)
+        {
+            string sex = Source.Text(nexus, "ScreenshotsMaxSexualityLevel");
+            string violence = Source.Text(nexus, "ScreenshotsMaxViolenceLevel");
+            if (ReferenceEquals(vn, novel) && sex == maxSexuality && violence == maxViolence)
+                return;
+            novel = vn;
+            maxSexuality = sex;
+            maxViolence = violence;
+            Restart();
+        }
+
+        private static bool Allowed(string level, string limit, string low, string middle, string high)
+        {
+            return level == low || (level == middle && (limit == middle || limit == high)) || (level == high && limit == high);
+        }
+
+        private void Stop()
+        {
+            generation++;
+            timer.Stop();
+            paths.Clear();
+            Front.BeginAnimation(OpacityProperty, null);
+            previous.Source = Front.Source = null;
+        }
+
+        private void Restart()
+        {
+            Stop();
+            if (!IsLoaded || !IsVisible || !options.Slideshow || novel == null ||
+                (owner != null && owner.WindowState == WindowState.Minimized))
+                return;
+
+            foreach (var image in Source.Many(novel, "Screenshots"))
+            {
+                var uri = Source.Read(image, "Url") as Uri;
+                if (uri == null || !uri.IsAbsoluteUri || uri.Scheme != Uri.UriSchemeHttps || uri.Host != "t.vndb.org" ||
+                    !Regex.IsMatch(uri.AbsolutePath, @"^/sf/[0-9]+/[0-9]+\.(jpg|png|webp)$") ||
+                    !Allowed(Source.Text(image, "SexualityLevel"), maxSexuality, "Safe", "Suggestive", "Explicit") ||
+                    !Allowed(Source.Text(image, "ViolenceLevel"), maxViolence, "Tame", "Violent", "Brutal"))
+                    continue;
+                var path = Path.Combine(options.Cache, uri.Host + uri.AbsolutePath.Replace('/', '_'));
+                if (!paths.Contains(path) && File.Exists(path))
+                    paths.Add(path);
+            }
+            index = 0;
+            if (paths.Count > 0)
+                Advance();
+        }
+
+        private static BitmapImage Decode(string path)
+        {
+            try
+            {
+                using (var file = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                {
+                    var image = new BitmapImage();
+                    image.BeginInit();
+                    image.StreamSource = file;
+                    image.CacheOption = BitmapCacheOption.OnLoad;
+                    image.EndInit();
+                    image.Freeze();
+                    return image;
+                }
+            }
+            catch (Exception e)
+            {
+                if (e is OutOfMemoryException)
+                    throw;
+                return null;
+            }
+        }
+
+        private void Advance()
+        {
+            timer.Stop();
+            if (paths.Count == 0)
+                return;
+            int request = generation;
+            string path = paths[index];
+            // Never block navigation on a large JPEG, or apply a late frame to a different game.
+            System.Threading.ThreadPool.QueueUserWorkItem(delegate
+            {
+                var bitmap = Decode(path);
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (request != generation)
+                        return;
+                    if (bitmap == null)
+                    {
+                        paths.RemoveAt(index);
+                        if (index >= paths.Count)
+                            index = 0;
+                        if (paths.Count > 1 || Front.Source == null)
+                            Advance();
+                        return;
+                    }
+                    previous.Source = Front.Source;
+                    Front.Source = bitmap;
+                    if (previous.Source != null)
+                    {
+                        var fade = new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(320));
+                        fade.FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop;
+                        fade.Completed += delegate { previous.Source = null; };
+                        Front.BeginAnimation(OpacityProperty, fade);
+                    }
+                    index = (index + 1) % paths.Count;
+                    if (paths.Count > 1)
+                        Schedule();
+                }));
+            });
+        }
+
+        private void Schedule()
+        {
+            timer.Stop();
+            timer.Interval = TimeSpan.FromSeconds(options.SlideSeconds);
+            timer.Start();
+        }
+    }
+
     public sealed class Shelf : PluginUserControl, INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
@@ -752,6 +1117,7 @@ namespace TsukishioCast
         }
 
         public Visibility HasGallery { get; private set; }
+        public GallerySlides Slides { get; private set; }
 
         public Visibility HasPages
         {
@@ -792,6 +1158,7 @@ namespace TsukishioCast
         public Shelf(Choices options)
         {
             Options = options;
+            Slides = new GallerySlides(options);
             Page = new List<Member>();
             HasGallery = Visibility.Collapsed;
             DataContextChanged += (s, e) =>
@@ -822,6 +1189,9 @@ namespace TsukishioCast
             {
                 if (DataContext == null)
                     return;
+                var origin = p as DependencyObject ?? this;
+                if (GalleryWindow.TryOpen(DataContext, Window.GetWindow(origin)))
+                    return;
                 var m = DataContext.GetType().GetMethods().FirstOrDefault(x => x.Name == "OpenVisualNovelScreenshots" && x.GetParameters().Length == 1);
                 try
                 {
@@ -845,7 +1215,7 @@ namespace TsukishioCast
                 if (tab != null)
                 {
                     Options.Stage = true;
-                    tab.IsChecked = true;
+                    tab.SetCurrentValue(RadioButton.IsCheckedProperty, true);
                     var sc = FindScroll(tab);
                     if (sc != null)
                         sc.ScrollToTop();
@@ -883,7 +1253,8 @@ namespace TsukishioCast
 
         private void Incoming(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == "ActiveVisualNovel" || e.PropertyName == "CharacterWrappers" || e.PropertyName == "CharactersTabVisibility" || string.IsNullOrEmpty(e.PropertyName))
+            if (e.PropertyName == "ActiveVisualNovel" || e.PropertyName == "CharacterWrappers" || e.PropertyName == "CharactersTabVisibility" ||
+                e.PropertyName == "ScreenshotsMaxSexualityLevel" || e.PropertyName == "ScreenshotsMaxViolenceLevel" || string.IsNullOrEmpty(e.PropertyName))
                 Queue();
         }
 
@@ -907,6 +1278,7 @@ namespace TsukishioCast
 
         private void Clear()
         {
+            Slides.SetGallery(null, null);
             hasRecords = false;
             cast.Clear();
             Page = new List<Member>();
@@ -942,6 +1314,7 @@ namespace TsukishioCast
                 hasRecords = all.Count != 0;
                 var wrappers = all.Where(w => !hide || Source.Text(w, "SpoilerLevel") == "None").OrderBy(w => Array.IndexOf(roles, Source.Text(w, "Role")));
                 cast = wrappers.Select((w, i) => new Member(this, w, i)).ToList();
+                Slides.SetGallery(nexus, vn);
                 HasGallery = Source.Many(vn, "Screenshots").Any() ? Visibility.Visible : Visibility.Collapsed;
                 var ja = Source.Many(vn, "Titles").FirstOrDefault(t => Regex.IsMatch(Source.Text(t, "Language"), "^(ja|japanese)$", RegexOptions.IgnoreCase));
                 JapaneseTitle = Source.Text(ja, "Title");

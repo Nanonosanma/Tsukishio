@@ -46,7 +46,7 @@
                                                              Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.ToTop}" CommandParameter="{Binding ElementName=PART_ScrollViewHost}"
                                                              Visibility="{Binding ElementName=TsukishioCast_Shelf, Path=Content.HasCast, FallbackValue=Collapsed}" />
                                                 <Button Name="GalleryButton" Style="{DynamicResource TideFlat}" FontWeight="SemiBold" FontSize="16" Content="游戏画廊  ↗" VerticalAlignment="Center" Padding="3,11"
-                                                        Visibility="{Binding ElementName=TsukishioCast_Shelf, Path=Content.HasGallery, FallbackValue=Collapsed}" Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Gallery}" />
+                                                        Visibility="{Binding ElementName=TsukishioCast_Shelf, Path=Content.HasGallery, FallbackValue=Collapsed}" Command="{Binding ElementName=TsukishioCast_Shelf, Path=Content.Gallery}" CommandParameter="{Binding RelativeSource={RelativeSource Self}}" />
                                             </WrapPanel>
                                         </DockPanel>
                                     </Border>

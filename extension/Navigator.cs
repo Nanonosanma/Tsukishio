@@ -20,8 +20,11 @@ namespace TsukishioCast
         private ListBox observed;
         private Key lastKey;
 
-        public Navigator()
+        public Choices Options { get; private set; }
+
+        public Navigator(Choices options)
         {
+            Options = options;
             Focusable = false;
             IsVisibleChanged += delegate { lastKey = Key.None; };
             Loaded += delegate
